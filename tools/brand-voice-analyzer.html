@@ -94,6 +94,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 48px;height:72px;d
 .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .voice-tag{padding:6px 12px;border-radius:20px;background:color-mix(in srgb, var(--accent) 15%, transparent);border:1px solid color-mix(in srgb, var(--accent) 30%, transparent);color:var(--accent-hi);font-size:12px;font-weight:600}
 
+.copy-row{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+.btn-copy{padding:12px 22px;border-radius:12px;background:transparent;border:1px solid color-mix(in srgb, var(--accent) 45%, transparent);color:var(--text);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn-copy:hover{background:color-mix(in srgb, var(--accent) 12%, transparent)}
+.copy-status{font-size:13px;color:var(--text2)}
 .upsell{margin-top:40px;padding:32px;background:color-mix(in srgb, var(--accent) 8%, transparent);border:1px solid color-mix(in srgb, var(--accent) 25%, transparent);border-radius:16px;text-align:center}
 .upsell h3{font-size:22px;font-weight:700;color:var(--text);margin-bottom:10px}
 .upsell p{font-size:15px;color:var(--text2);margin-bottom:20px;max-width:520px;margin-left:auto;margin-right:auto}
@@ -214,12 +218,13 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:40px
         <p>The words you use most often — these are part of your voice fingerprint.</p>
         <div class="tag-row" id="hallmark-words"></div>
       </div>
+      <div class="copy-row"><button type="button" class="btn-copy" id="copy-profile">Copy profile for your Brain</button><span class="copy-status" id="copy-status" role="status" aria-live="polite"></span></div>
     </div>
   </div>
 
   <div class="upsell">
     <h3>Give this profile a permanent home.</h3>
-    <p>This analysis never leaves your browser, so Heist can't see it. Copy your summary and tags, paste them into Brand Voice / Tone in your Heist Brain, add your audience and a few posts that sound like you, and every draft starts from there. No re-explaining your voice each session.</p>
+    <p>This analysis never leaves your browser, so Heist can't see it. Copy your profile with the button above, paste it into Brand Voice / Tone in your Heist Brain, add your audience and a few posts that sound like you, and every draft starts from there. No re-explaining your voice each session.</p>
     <a href="https://app.heistbrain.com/?utm_source=tools&amp;utm_medium=upsell&amp;utm_content=brand-voice-analyzer#signup" class="btn-primary">Start Free Trial &rarr;</a>
   </div>
 </div>
@@ -253,7 +258,7 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:40px
 </footer>
 
 <script>
-const STOP_WORDS = new Set(['the','a','an','and','or','but','if','then','else','when','at','by','for','with','about','against','between','into','through','during','before','after','above','below','to','from','up','down','in','out','on','off','over','under','again','further','is','are','was','were','be','been','being','have','has','had','having','do','does','did','doing','will','would','could','should','may','might','must','can','of','this','that','these','those','i','me','my','we','us','our','you','your','he','she','it','its','they','them','their','what','which','who','whom','whose','as','so','than','too','very','just','only','also','not','no','yes','here','there']);
+const STOP_WORDS = new Set(['the','a','an','and','or','but','if','then','else','when','at','by','for','with','about','against','between','into','through','during','before','after','above','below','to','from','up','down','in','out','on','off','over','under','again','further','is','are','was','were','be','been','being','have','has','had','having','do','does','did','doing','will','would','could','should','may','might','must','can','of','this','that','these','those','i','me','my','we','us','our','you','your','he','she','it','its','they','them','their','what','which','who','whom','whose','as','so','than','too','very','just','only','also','not','no','yes','here','there','need','needs','last','most','more','some','any','all','each','every','many','much','other','others','such','same','own','come','comes','came','keep','keeps','make','makes','made','get','gets','got','like','want','know','think','time','times','way','ways','well','back','even','still','first','second','third','one','two','three','four','five','how','why','where','now','into','onto','because','while','without','within','really','thing','things','going','take','takes','give','gives','said','says','see','look']);
 const FORMAL_WORDS = new Set(['furthermore','moreover','nevertheless','consequently','therefore','thus','hence','accordingly','subsequently','demonstrate','illustrate','facilitate','utilize','implement','regarding','pertaining','herein','whereas','whereby','endeavor','commence','ascertain','substantial','significant','considerable']);
 const CASUAL_WORDS = new Set(['gonna','wanna','kinda','sorta','yeah','nope','okay','ok','cool','awesome','stuff','thing','things','really','super','totally','literally','basically','honestly','whatever','guys','folks','hey','hi']);
 
@@ -315,7 +320,7 @@ function analyzeVoice() {
   const wordFreq = {};
   words.forEach(w => {
     const lower = w.toLowerCase();
-    if (lower.length > 3 && !STOP_WORDS.has(lower)) {
+    if (lower.length > 3 && !STOP_WORDS.has(lower) && !lower.includes("'")) {
       wordFreq[lower] = (wordFreq[lower] || 0) + 1;
     }
   });
@@ -329,7 +334,7 @@ function analyzeVoice() {
   else if (avgSentenceLength > 20) tags.push('Elaborate');
   if (casualHits > formalHits * 2) tags.push('Conversational');
   if (contractions / wordCount > 0.02) tags.push('Uses contractions');
-  if (longSentences > 2) tags.push('Complex sentences');
+  if (longSentences > 2 && longSentences >= shortSentences) tags.push('Complex sentences');
   if (flesch >= 70) tags.push('Accessible');
   if (flesch < 50) tags.push('Sophisticated');
 
@@ -355,6 +360,16 @@ function analyzeVoice() {
 }
 
 document.getElementById('analyze-btn').addEventListener('click', analyzeVoice);
+document.getElementById('copy-profile').addEventListener('click', () => {
+  const summary = document.getElementById('voice-summary').innerText.trim();
+  const tags = [...document.querySelectorAll('#voice-tags .voice-tag')].map(t => t.textContent).join(', ');
+  const words = [...document.querySelectorAll('#hallmark-words .voice-tag')].map(t => t.textContent).join(', ');
+  const block = `Brand voice: ${summary}\nVoice tags: ${tags}\nHallmark words: ${words}`;
+  const status = document.getElementById('copy-status');
+  const done = () => { status.textContent = 'Copied. Paste it into Brand Voice / Tone in your Brain.'; if (window.gtag) gtag('event', 'voice_profile_copied', { tool: 'brand-voice-analyzer' }); };
+  const fallback = () => { const ta = document.createElement('textarea'); ta.value = block; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { status.textContent = 'Select the profile above and copy it.'; } ta.remove(); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(block).then(done, fallback); else fallback();
+});
 document.getElementById('nav-hamburger')?.addEventListener('click', () => document.getElementById('nav-links')?.classList.toggle('open'));
 document.querySelectorAll('#nav-links a').forEach(a => {
   if (!a.classList.contains('nav-dropdown-trigger')) {
