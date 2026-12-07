@@ -224,7 +224,7 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:40px
 
   <div class="upsell">
     <h3>Give this profile a permanent home.</h3>
-    <p>This analysis never leaves your browser, so Heist can't see it. Copy your profile with the button above, paste it into Brand Voice / Tone in your Heist Brain, add your audience and a few posts that sound like you, and every draft starts from there. No re-explaining your voice each session.</p>
+    <p>This analysis never leaves your browser, so Heist can't see it. Copy your profile with the button above, paste it into Brand Voice / Tone in your Heist Brain, and add your audience and a few posts that sound like you. Use that context to guide your drafts, then review the results.</p>
     <a href="https://app.heistbrain.com/?utm_source=tools&amp;utm_medium=upsell&amp;utm_content=brand-voice-analyzer#signup" class="btn-primary">Start Free Trial &rarr;</a>
   </div>
 </div>
@@ -367,7 +367,7 @@ document.getElementById('copy-profile').addEventListener('click', () => {
   const block = `Brand voice: ${summary}\nVoice tags: ${tags}\nHallmark words: ${words}`;
   const status = document.getElementById('copy-status');
   const done = () => { status.textContent = 'Copied. Paste it into Brand Voice / Tone in your Brain.'; if (window.gtag) gtag('event', 'voice_profile_copied', { tool: 'brand-voice-analyzer' }); };
-  const fallback = () => { const ta = document.createElement('textarea'); ta.value = block; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { status.textContent = 'Select the profile above and copy it.'; } ta.remove(); };
+  const fallback = () => { const ta = document.createElement('textarea'); ta.value = block; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; } ta.remove(); if (ok) done(); else status.textContent = "Couldn't copy. Select the text and copy it yourself."; };
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(block).then(done, fallback); else fallback();
 });
 document.getElementById('nav-hamburger')?.addEventListener('click', () => document.getElementById('nav-links')?.classList.toggle('open'));
