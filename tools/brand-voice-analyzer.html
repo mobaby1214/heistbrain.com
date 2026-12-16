@@ -233,7 +233,7 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:40px
   <h2>Frequently asked questions</h2>
   <details class="faq-item">
     <summary>How does the brand voice analyzer work?</summary>
-    <p>It runs entirely in your browser. The tool counts words and sentences, calculates the Flesch Reading Ease score, estimates formality based on word choice patterns, and extracts your most-used meaningful words. No data leaves your device.</p>
+    <p>It runs entirely in your browser. The tool counts words and sentences, calculates the Flesch Reading Ease score, estimates formality based on word choice patterns, and extracts your most-used meaningful words. The writing you paste is analyzed in your browser: we don't send it or your profile to our servers. Standard site analytics may record that the tool was used and the word count.</p>
   </details>
   <details class="faq-item">
     <summary>How much text should I paste?</summary>
@@ -263,7 +263,7 @@ const FORMAL_WORDS = new Set(['furthermore','moreover','nevertheless','consequen
 const CASUAL_WORDS = new Set(['gonna','wanna','kinda','sorta','yeah','nope','okay','ok','cool','awesome','stuff','thing','things','really','super','totally','literally','basically','honestly','whatever','guys','folks','hey','hi']);
 
 function analyzeVoice() {
-  const text = document.getElementById('voice-input').value.trim();
+  const text = document.getElementById('voice-input').value.trim().replace(/[\u2018\u2019]/g, "'");
   if (!text || text.length < 50) {
     alert('Please paste at least 50 characters of writing to analyze.');
     return;
@@ -271,6 +271,10 @@ function analyzeVoice() {
 
   const words = text.match(/\b[\w']+\b/g) || [];
   const wordCount = words.length;
+  if (wordCount === 0) {
+    alert('Please paste a sample of English prose. This tool uses English reading and word-choice measures.');
+    return;
+  }
   const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0);
   const sentenceCount = Math.max(sentences.length, 1);
   const avgSentenceLength = wordCount / sentenceCount;
