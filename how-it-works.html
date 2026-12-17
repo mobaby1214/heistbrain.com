@@ -596,6 +596,10 @@ footer { padding: 80px 48px 40px; border-top: 1px solid var(--border); }
 .fv-feature-list li svg { flex-shrink:0; margin-top:4px; color:var(--pink); }
 .fv-cta-row { display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
 @media (max-width:640px) { .faceless { padding:80px 0 !important; } .fv-mode { padding:24px; } }
+/* === demo video (Dec 17) === */
+.demo-video{max-width:960px;margin:8px auto 56px;}
+.demo-video video{width:100%;height:auto;display:block;border-radius:16px;border:1px solid rgba(0,0,0,.12);background:#111;}
+.demo-video figcaption{margin-top:12px;font-size:15px;line-height:1.5;text-align:center;opacity:.75;}
 </style>
 <link rel="stylesheet" href="/css/tokens.css">
 <link rel="stylesheet" href="/css/case-file.css">
@@ -678,6 +682,13 @@ footer { padding: 80px 48px 40px; border-top: 1px solid var(--border); }
       <h1>One idea in. <em>One month out.</em></h1>
       <p>Four steps. One plan. You review it and decide what goes live.</p>
     </div>
+    <figure class="demo-video r" id="demo">
+      <video controls playsinline preload="none" poster="/media/heist-demo-81s-poster.jpg" width="1280" height="720" aria-label="81-second Heist demo with a fictional brand">
+        <source src="/media/heist-demo-81s.mp4" type="video/mp4">
+        <track kind="captions" src="/media/heist-demo-81s.vtt" srclang="en" label="English" default>
+      </video>
+      <figcaption>Watch the 81-second demo: use a writing sample and a client question to create, review and save a draft. Fictional demo brand. Edited for length; some steps are sped up.</figcaption>
+    </figure>
     <div class="cfx r" data-demo="explorer">
       <div class="cfx-tabs" aria-label="The four stages of the job">
         <button class="cfx-tab" id="cfx-tab-1" type="button"><span class="n">01</span><span class="t">The Brain</span></button>
