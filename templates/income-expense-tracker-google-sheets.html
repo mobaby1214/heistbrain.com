@@ -4,15 +4,15 @@
 <script>/* heist_test opt-out: ?heist_test=1 marks this browser as our own test traffic (GA off); ?heist_test=0 clears it */try{var hq=location.search;if(/[?&]heist_test=1\b/.test(hq))localStorage.setItem('heist_test','1');if(/[?&]heist_test=0\b/.test(hq))localStorage.removeItem('heist_test');if(localStorage.getItem('heist_test')==='1')window['ga-disable-G-C4JK66ZQ43']=true;}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free Income &amp; Expense Tracker for Google Sheets | Heist</title>
-<meta name="description" content="Build a full-year income and expense tracker in Google Sheets from a blank file. Copy every formula free, see unpaid invoices, no signup.">
+<title>Free Income &amp; Expense Tracker Tutorial for Google Sheets | Heist</title>
+<meta name="description" content="Build a full-year income and expense tracker in Google Sheets from a blank file. Copy every formula free and track unpaid invoices. No Heist signup.">
 <meta name="author" content="Heist">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#F3EEE3">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Free Income &amp; Expense Tracker for Google Sheets | Heist">
-<meta property="og:description" content="Build a full-year income and expense tracker in Google Sheets from a blank file. Copy every formula free, see unpaid invoices, no signup.">
+<meta property="og:title" content="Free Income &amp; Expense Tracker Tutorial for Google Sheets | Heist">
+<meta property="og:description" content="Build a full-year income and expense tracker in Google Sheets from a blank file. Copy every formula free and track unpaid invoices. No Heist signup.">
 <meta property="og:url" content="https://heistbrain.com/templates/income-expense-tracker-google-sheets.html">
 <meta property="og:site_name" content="Heist">
 <meta property="og:image" content="https://heistbrain.com/og-image.png?v=2">
@@ -20,8 +20,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@heistbrain">
-<meta name="twitter:title" content="Free Income &amp; Expense Tracker for Google Sheets | Heist">
-<meta name="twitter:description" content="Build a full-year income and expense tracker in Google Sheets from a blank file. Copy every formula free, see unpaid invoices, no signup.">
+<meta name="twitter:title" content="Free Income &amp; Expense Tracker Tutorial for Google Sheets | Heist">
+<meta name="twitter:description" content="Build a full-year income and expense tracker in Google Sheets from a blank file. Copy every formula free and track unpaid invoices. No Heist signup.">
 <meta name="twitter:image" content="https://heistbrain.com/og-image.png?v=2">
 <link rel="canonical" href="https://heistbrain.com/templates/income-expense-tracker-google-sheets.html">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
@@ -233,9 +233,10 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:60px
 
 <div class="container">
 <article class="article-body">
-<p>This is a free, complete build. You start with a blank Google Sheet and finish with one page that shows money in, money out, where it went and who still owes you, for the whole year. Every formula is here to copy. There's no signup, and you don't need to buy anything.</p>
+<p>This is a free, complete build. You start with a blank Google Sheet and finish with one page that shows money in, money out, where it went and who still owes you, for the whole year. Every formula is here to copy. There's no Heist signup, and you don't need to buy anything.</p>
 <figure><img src="/img/income-expense-tracker-dashboard.webp" width="1262" height="440" alt="The finished free income and expense tracker in Google Sheets: year totals across the top, a month-by-month table on the left and spending by category on the right"><figcaption>The finished sheet you'll build. Larkspur Studio, its clients and all amounts are made up.</figcaption></figure>
 <p><strong>What you need:</strong> a computer and a free Google account. Some steps say "drag down." That means pull the small dot in the corner of the cell over the cells below it.</p>
+<p>These formulas use United States spreadsheet locale settings. Check File &gt; Settings &gt; Locale before building.</p>
 
 <h2 id="setup">1. Set up four tabs</h2>
 <p>Open a blank Google Sheet and make four tabs named <strong>Setup</strong>, <strong>Transactions</strong>, <strong>Invoices</strong> and <strong>Dashboard</strong>. Spell them exactly like that, because the formulas look for those names.</p>
@@ -249,13 +250,13 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:60px
 <li>Leave row 3 empty. In A4, type <strong>Category</strong>. In B4, type <strong>Type</strong>.</li>
 <li>From row 5 down, list your categories in column A. In column B, write <strong>Money in</strong> or <strong>Money out</strong> for each one, spelled exactly that way.</li>
 </ul>
-<p>Use rows 5 to 40 for categories. The dashboard has room for up to 33 spending categories. The example uses these:</p>
+<p>Use rows 5 to 40 for all categories combined, including at most 33 spending categories. Use a unique name for each category and include at least one Money out category. The example uses these:</p>
 <div class="table-scroll"><table><thead><tr><th scope="col">Money in</th><th scope="col">Money out</th></tr></thead><tbody><tr><td>Client fees, Retainers, Product sales, Other income</td><td>Software &amp; subscriptions, Contractors, Marketing, Office &amp; supplies, Travel, Professional fees, Phone &amp; internet, Bank &amp; payment fees, Education, Other expenses</td></tr></tbody></table></div>
 
 <h2 id="transactions">2. Log money when it moves</h2>
 <p>On Transactions, type these headers in A1 to E1: <strong>Date</strong>, <strong>Description</strong>, <strong>Category</strong>, <strong>Money in</strong>, <strong>Money out</strong>.</p>
 <p>Add one row each time money arrives or leaves, using the date it moved. Put the amount in Money in or Money out, never both. An unpaid invoice doesn't go here, because nothing has arrived yet.</p>
-<p>Two rules prevent most mistakes:</p>
+<p>Two rules help prevent category and date entry mistakes.</p>
 <ol>
 <li><strong>A category dropdown.</strong> Select column C from row 2 down. Go to Insert, then Dropdown. Under criteria, choose <em>Dropdown from a range</em> and paste the range below. In the advanced options, choose <em>Reject the input</em>.</li>
 </ol>
@@ -266,7 +267,7 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:60px
 <p>Then format column A as a date that shows the year, and columns D and E as currency.</p>
 <p>Here are two rows from the example:</p>
 <div class="table-scroll"><table><thead><tr><th scope="col">Date</th><th scope="col">Description</th><th scope="col">Category</th><th scope="col">Money in</th><th scope="col">Money out</th></tr></thead><tbody><tr><td>Jan 1, 2027</td><td>Retainer, January</td><td>Retainers</td><td>2,400</td><td></td></tr><tr><td>Jan 3, 2027</td><td>Project software</td><td>Software &amp; subscriptions</td><td></td><td>29</td></tr></tbody></table></div>
-<p>If you refund a client, enter it as a negative number under Money in. That way your income shows what you kept.</p>
+<p>For this cash tracker, enter a customer refund as a negative amount under Money in, dated when you send it.</p>
 
 <h2 id="months">3. Show the whole year, month by month</h2>
 <p>On Dashboard, type these headers in A7 to D7: <strong>Month</strong>, <strong>Money in</strong>, <strong>Money out</strong>, <strong>Net cash</strong>.</p>
@@ -285,15 +286,16 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:60px
 <div class="formula"><p class="formula-where" id="f8">Dashboard F8 only</p><p class="formula-why">Lists every Money out category from Setup. Leave the cells under it empty, or it shows an error.</p><pre tabindex="0" aria-labelledby="f8"><code>=FILTER(Setup!A5:A40,Setup!B5:B40="Money out")</code></pre><button type="button" class="copy-formula" aria-label="Copy formula for Dashboard F8 only">Copy</button></div>
 <div class="formula"><p class="formula-where" id="f9">Dashboard G8, then drag down to G40</p><p class="formula-why">What you spent in that category this year.</p><pre tabindex="0" aria-labelledby="f9"><code>=IF(F8="","",SUMIFS(Transactions!E:E,Transactions!C:C,F8,Transactions!A:A,"&gt;="&amp;$A$8,Transactions!A:A,"&lt;"&amp;EDATE($A$8,12)))</code></pre><button type="button" class="copy-formula" aria-label="Copy formula for Dashboard G8, then drag down to G40">Copy</button></div>
 <div class="formula"><p class="formula-where" id="f10">Dashboard H8, then drag down to H40</p><p class="formula-why">A small bar, so the biggest costs stand out.</p><pre tabindex="0" aria-labelledby="f10"><code>=IF(N(G8)&lt;=0,"",SPARKLINE(G8,{"charttype","bar";"max",MAX(G$8:G$40)}))</code></pre><button type="button" class="copy-formula" aria-label="Copy formula for Dashboard H8, then drag down to H40">Copy</button></div>
-<p>When you add a category on Setup, it shows up here by itself.</p>
+<p>New Money out categories entered within the Setup range appear automatically, up to the 33-category spending limit.</p>
 
 <h2 id="invoices">5. Track who still owes you</h2>
 <p>On Invoices, type these headers in A1 to G1: <strong>Client</strong>, <strong>Invoice</strong>, <strong>Due date</strong>, <strong>Total</strong>, <strong>Paid so far</strong>, <strong>Still owed</strong>, <strong>Status</strong>. You fill in the first five.</p>
-<p>Give Due date the same date rule you used on Transactions. A due date typed as text won't be counted as late.</p>
+<p>Give Due date the same date rule you used on Transactions. A due date typed as text won't be counted as late. Format column C as a date including the year, and D to F as currency. If you use more than 99 invoice rows, extend both formulas before entering more invoices.</p>
 <div class="formula"><p class="formula-where" id="f11">Invoices F2, then drag down to F100</p><p class="formula-why">What&#x27;s left to pay, never below zero.</p><pre tabindex="0" aria-labelledby="f11"><code>=IF(D2="","",MAX(0,D2-E2))</code></pre><button type="button" class="copy-formula" aria-label="Copy formula for Invoices F2, then drag down to F100">Copy</button></div>
 <div class="formula"><p class="formula-where" id="f12">Invoices G2, then drag down to G100</p><p class="formula-why">Paid, No due date, Open, or how many days late.</p><pre tabindex="0" aria-labelledby="f12"><code>=IF(D2="","",IF(F2&lt;=0,"Paid",IF(C2="","No due date",IF(C2&lt;Setup!$B$2,"Days late: "&amp;Setup!$B$2-C2,"Open"))))</code></pre><button type="button" class="copy-formula" aria-label="Copy formula for Invoices G2, then drag down to G100">Copy</button></div>
 <figure><img src="/img/income-expense-tracker-invoices.webp" width="1122" height="356" loading="lazy" alt="The Invoices tab in Google Sheets with due dates, totals, amounts paid, amounts still owed and a status for each invoice, including one marked Days late: 48"><figcaption>Made-up invoices. Today is set to September 30, 2027 for this picture, so the late days don't change.</figcaption></figure>
-<p>When a client pays, do two things. Add the money on Transactions with the date it arrived, then update Paid so far here. Invoices never adds to your income, so nothing gets counted twice.</p>
+<p>For your own tracker, keep the TODAY formula in Setup B2. The fixed date is only for this demonstration.</p>
+<p>When a client pays, do two things. Add the money on Transactions with the date it arrived, then update Paid so far here. Invoice totals are separate from cash income; record each actual receipt only once on Transactions.</p>
 
 <h2 id="totals">6. Add the top row and a check</h2>
 <p>Back on Dashboard, paste the title in A1. Then type these headers in A3 to F3: <strong>Money in</strong>, <strong>Money out</strong>, <strong>Net cash</strong>, <strong>Owed to you</strong>, <strong>Overdue</strong>, <strong>Check</strong>.</p>
@@ -304,6 +306,7 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:60px
 <div class="formula"><p class="formula-where" id="f17">Dashboard D4</p><p class="formula-why">Everything clients still owe you, from any year.</p><pre tabindex="0" aria-labelledby="f17"><code>=SUM(Invoices!F:F)</code></pre><button type="button" class="copy-formula" aria-label="Copy formula for Dashboard D4">Copy</button></div>
 <div class="formula"><p class="formula-where" id="f18">Dashboard E4</p><p class="formula-why">Only what&#x27;s past its due date.</p><pre tabindex="0" aria-labelledby="f18"><code>=SUMIFS(Invoices!F:F,Invoices!C:C,"&lt;"&amp;Setup!B2)</code></pre><button type="button" class="copy-formula" aria-label="Copy formula for Dashboard E4">Copy</button></div>
 <div class="formula"><p class="formula-where" id="f19">Dashboard F4</p><p class="formula-why">Compares total spending with the sum of your categories.</p><pre tabindex="0" aria-labelledby="f19"><code>=IF(ABS(B4-SUM(G8:G40))&lt;0.01,"All good","Check categories")</code></pre><button type="button" class="copy-formula" aria-label="Copy formula for Dashboard F4">Copy</button></div>
+<p>Format B8:D20, G8:G40 and A4:E4 as currency.</p>
 <p>If it says "Check categories," review your category assignments and formulas. "All good" does not prove every entry is right.</p>
 <p>Renaming a category on Setup doesn't change your old rows. If you rename one, update the old rows too.</p>
 
@@ -311,7 +314,7 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:60px
 <p>On Dashboard, select A7 to C19. Go to Insert, then Chart, and choose a column chart. Drag it under the table.</p>
 
 <h2 id="weekly">Use it every week</h2>
-<p>Set aside a few minutes once a week. Add what came in and what went out, and update any invoice that got paid. Then look at two things: what's overdue, and whether the category totals match.</p>
+<p>Set aside a few minutes once a week. Add what came in and what went out, and update any invoice that got paid. Then look at two things: what's overdue, and whether the category totals match. For a simple cross-check, compare your transaction entries with your actual payment records.</p>
 <p>To see another year, change B1 on Setup. The months and spending follow. What clients owe you covers all years on purpose, because an old unpaid invoice is still unpaid.</p>
 
 <h2 id="limits">What this tracker doesn't do</h2>
@@ -323,14 +326,17 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:60px
 
 <h2 id="fix">If a formula shows an error</h2>
 <ul>
-<li><strong>#REF! in F8:</strong> something is typed in a cell below it. Clear F9 to F40.</li>
+<li><strong>#REF! in F8:</strong> if the error says the array result could not expand, check for entries blocking the cells below F8. Clear only unintended entries in F9:F40.</li>
+<li><strong>#N/A in F8:</strong> check that Setup contains at least one category marked Money out.</li>
 <li><strong>A formula mentions a tab that can't be found:</strong> check the spelling of your four tab names.</li>
-<li><strong>#ERROR! on a formula you copied:</strong> your sheet may use another country's settings, where formulas are written differently. Go to File, then Settings, and check the locale.</li>
-<li><strong>Totals look too low:</strong> check that the dates on Transactions are real dates and fall in the year on Setup.</li>
+<li><strong>#ERROR! on a copied formula:</strong> check the exact pasted text and spreadsheet locale. These formulas were tested using United States settings; other locales may require different separators.</li>
+<li><strong>Totals look too low:</strong> check the transaction dates, selected year, amounts and whether formulas were filled down. If category totals differ, check category names and the spending-category limit.</li>
 </ul>
 
+<p>This free tutorial was prepared with AI assistance. The formulas were tested in Google Sheets.</p>
+
 <h2 id="finished">Prefer it already built?</h2>
-<p>Heist Paper Co., our own template shop, sells a finished version called the Small Business Money Dashboard. It uses the same made-up year, and adds a list of open invoices on the main page, your top five spending categories and a yearly summary of what you invoiced each month. You get a filled-in example and a blank copy.</p>
+<p>Heist Paper Co., our own template shop, sells a finished version called the Small Business Money Dashboard. It uses the same made-up year, and adds a list of up to eight open invoices on the main page, your top five spending categories and a yearly summary of what you invoiced each month. You get a filled-in example and a blank copy.</p>
 <p>It's a paid template for Google Sheets on a computer. You don't need it to use anything on this page. <a href="https://www.etsy.com/listing/4644274159">See the Small Business Money Dashboard on Etsy</a>.</p>
 </article>
 <div class="sr-only" id="copy-status" role="status" aria-live="polite"></div>
@@ -372,6 +378,7 @@ document.querySelectorAll('.copy-formula').forEach(btn => {
       range.selectNodeContents(code);
       getSelection().removeAllRanges();
       getSelection().addRange(range);
+      btn.textContent = 'Selected';
       status.textContent = 'Formula selected. Press Control or Command and C to copy.';
     }
   });
