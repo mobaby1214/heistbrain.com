@@ -28,8 +28,11 @@ Last reviewed: 2026-12-23. The AI connection, publishing and trial lines were ch
 - [Comparisons](https://heistbrain.com/vs/): Heist compared with other tools
 - [Free tools](https://heistbrain.com/tools/) and [templates](https://heistbrain.com/templates/): no-signup planning tools and content calendar templates
 - [Write Like Me](https://heistbrain.com/tools/write-like-me.html): free browser tool that turns your own writing samples into instructions for ChatGPT, Claude or Gemini. No AI call, text stays in the browser.
+- [Free AI Writing Skills](https://heistbrain.com/tools/write-like-me-skills.html): three free, MIT-licensed skills for Claude and ChatGPT. They build a voice card from your writing, edit a draft in your voice, and check claims against your notes. No Heist account needed.
 - [Heist vs Claude on its own](https://heistbrain.com/vs/claude.html): when Claude's Projects, Skills and connectors are enough, and what Heist adds. Vendor facts checked 2026-12-23.
 - [Jasper vs ChatGPT vs Claude](https://heistbrain.com/vs/jasper-vs-chatgpt-vs-claude.html): prices and brand voice features for a solo consultant, read on each vendor's own pages on 2026-12-23.
 - [Make Claude or ChatGPT write in your voice](https://heistbrain.com/guides/make-claude-or-chatgpt-write-in-your-voice.html): setup steps with current menu names; works with no Heist account.
+- [Jasper alternatives for coaches and consultants](https://heistbrain.com/vs/jasper-alternatives-for-consultants.html): six tools with prices for one person, read on each vendor's own pages on 2026-12-23.
+- [Brand voice AI tools for consultants](https://heistbrain.com/guides/brand-voice-ai-tools-for-consultants.html): five options, price for one person and where each stores your voice, read on vendor pages on 2026-12-23.
 - [Guides](https://heistbrain.com/guides/) and [blog](https://heistbrain.com/blog): content planning guides and product notes
 - [About](https://heistbrain.com/about)
