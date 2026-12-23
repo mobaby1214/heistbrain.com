@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* heist_test opt-out: ?heist_test=1 marks this browser as our own test traffic (GA off); ?heist_test=0 clears it */try{var hq=location.search;if(/[?&]heist_test=1\b/.test(hq))localStorage.setItem('heist_test','1');if(/[?&]heist_test=0\b/.test(hq))localStorage.removeItem('heist_test');if(localStorage.getItem('heist_test')==='1')window['ga-disable-G-C4JK66ZQ43']=true;}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Write Like Me: Free AI Voice Instructions | Heist</title>
+<meta name="description" content="Turn your writing samples into editable instructions for ChatGPT, Claude or Gemini. Free, no sign-up. Analyze your writing in your browser.">
+<meta name="author" content="Heist">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#F3EEE3">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Write Like Me: Free AI Voice Instructions">
+<meta property="og:description" content="Turn your writing samples into editable instructions for ChatGPT, Claude or Gemini.">
+<meta property="og:url" content="https://heistbrain.com/tools/write-like-me.html">
+<meta property="og:site_name" content="Heist">
+<meta property="og:image" content="https://heistbrain.com/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@heistbrain">
+<meta name="twitter:title" content="Write Like Me: Free AI Voice Instructions">
+<meta name="twitter:description" content="Turn your writing samples into editable instructions for ChatGPT, Claude or Gemini.">
+<meta name="twitter:image" content="https://heistbrain.com/og-image.png?v=2">
+<link rel="canonical" href="https://heistbrain.com/tools/write-like-me.html">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Write Like Me: AI voice instructions builder", "url": "https://heistbrain.com/tools/write-like-me.html", "description": "Free browser tool that turns your writing samples into editable instructions for ChatGPT, Claude or Gemini.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "creator": {"@type": "Organization", "name": "Heist"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://heistbrain.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://heistbrain.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "Write Like Me", "item": "https://heistbrain.com/tools/write-like-me.html"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does my writing leave my browser?", "acceptedAnswer": {"@type": "Answer", "text": "Your writing is analyzed in your browser without sending it to an AI model. Site analytics record tool usage, word count, whether you used the example text, and copy or download actions. Review the generated instructions before sharing them with another AI service."}}, {"@type": "Question", "name": "How much writing should I paste?", "acceptedAnswer": {"@type": "Answer", "text": "Paste at least 120 words and six sentences. Aim for 300 words or more. Two or three separate pieces work better than one long one, because the tool can then see how you open and close."}}, {"@type": "Question", "name": "Why are there two versions?", "acceptedAnswer": {"@type": "Answer", "text": "Some assistants limit how long standing instructions can be. The short version targets 1,500 characters and keeps the most important rules. The full version includes every rule you left ticked and, if selected, up to three sentences from your writing as examples. Check your assistant's current limit."}}, {"@type": "Question", "name": "Does this use AI?", "acceptedAnswer": {"@type": "Answer", "text": "No. It counts patterns in your text with fixed rules, so the same samples always give the same result."}}, {"@type": "Question", "name": "Where does the \"avoid\" list come from?", "acceptedAnswer": {"@type": "Answer", "text": "From a fixed list of words and phrases that people commonly flag as filler, such as \"delve\" and \"in today's world\". The tool leaves out any that your samples use. The rule is off by default, because a phrase missing from your samples doesn't show that you avoid it."}}]}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C4JK66ZQ43"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-C4JK66ZQ43');</script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{/* Palette, type and chrome: Case File tokens via /css/tokens.css + /css/case-file.css (legacy names aliased there). */}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:var(--fb);background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 48px;height:72px;display:flex;align-items:center;justify-content:space-between;background:var(--surface-header);backdrop-filter:blur(30px) saturate(1.5);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--fd);font-size:30px;color:var(--text);text-decoration:none}.nav-logo span{color:var(--accent)}.nav-logo{display:inline-flex;align-items:center}.nav-logo__mark{height:1.4em;width:auto;display:block;flex-shrink:0;margin-right:8px}
+.nav-links{display:flex;gap:32px;align-items:center}.nav-links a{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500;transition:color 0.3s}.nav-links a:hover{color:var(--text)}
+.nav-cta{background:#7A1F1F!important;color:var(--text)!important;border:none!important;padding:10px 24px;border-radius:10px;font-weight:600;font-size:13px}
+.nav-login{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}.nav-hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:1px}
+.nav-dropdown{position:relative}
+.nav-dropdown-trigger{display:flex!important;align-items:center;gap:6px;cursor:pointer}
+.nav-caret-tools{width:12px;height:12px;flex-shrink:0;opacity:0.7;transition:transform 0.2s}
+.nav-dropdown:hover .nav-caret-tools{transform:rotate(180deg)}
+.nav-dropdown-menu{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:var(--surface-overlay);backdrop-filter:blur(20px);border:1px solid var(--border2);border-radius:12px;padding:6px;min-width:240px;opacity:0;visibility:hidden;transition:opacity 0.2s,visibility 0.2s;margin-top:10px;z-index:200;box-shadow:0 8px 32px rgba(0,0,0,0.4)}
+.nav-dropdown:hover .nav-dropdown-menu{opacity:1;visibility:visible}
+.nav-dropdown-menu a{display:block!important;padding:10px 14px!important;font-size:14px!important;color:var(--text2)!important;border-radius:8px;white-space:nowrap;font-weight:500}
+.nav-dropdown-menu a:hover{color:var(--text)!important;background:color-mix(in srgb, var(--accent) 12%, transparent)}
+.nav-dropdown-menu a.see-all{border-top:1px solid var(--border);margin-top:4px;padding-top:12px!important;color:var(--accent-hi)!important;font-weight:600}
+@media(max-width:768px){nav{padding:0 24px}.nav-hamburger{display:flex}.nav-links{position:fixed;top:0;right:-100%;width:300px;height:100vh;flex-direction:column;background:var(--bg2);padding:100px 32px 32px;border-left:1px solid var(--border2);transition:right 0.4s;gap:20px;z-index:160;overflow-y:auto}.nav-links.open{right:0}.nav-links a{display:block!important;font-size:18px;width:100%;box-sizing:border-box;text-align:left}.nav-links a::after{display:none!important}.nav-dropdown{width:100%}.nav-dropdown-menu{position:static;transform:none;background:transparent;border:none;padding:0;margin:6px 0 0 16px;box-shadow:none;min-width:0;display:none}.nav-dropdown.open .nav-dropdown-menu{display:block}.nav-dropdown-menu a{padding:10px 0!important;font-size:16px!important}.nav-caret-tools{display:none}.nav-dropdown-trigger{font-weight:600}}
+
+.container{max-width:900px;margin:0 auto;padding:0 24px}
+.faq-section{padding:40px 0 80px;max-width:720px;margin:0 auto}
+.faq-section h2{font-family:var(--fd);font-size:clamp(28px,4vw,40px);text-align:center;margin-bottom:32px;font-weight:400}
+.faq-item{border:1px solid var(--border);border-radius:12px;margin-bottom:12px;overflow:hidden;background:var(--surface-hover)}
+.faq-item summary{padding:20px 24px;cursor:pointer;font-weight:600;font-size:16px;color:var(--text);list-style:none;display:flex;justify-content:space-between;align-items:center;user-select:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';font-size:24px;color:var(--accent-hi);transition:transform 0.2s}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item p{padding:0 24px 20px;color:var(--text2);font-size:15px;line-height:1.7}
+
+footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:40px}
+.footer-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr;gap:32px}
+.footer-brand .nav-logo{margin-bottom:12px;display:inline-block}
+.footer-tagline{font-size:14px;color:var(--text3)}
+.footer-col h4{font-family:var(--fm);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text3);margin-bottom:16px}
+.footer-col a{display:block;padding:4px 0;font-size:13px;color:var(--text2);text-decoration:none}
+.footer-col a:hover{color:var(--text)}
+.footer-col a.see-all-link{color:var(--accent-hi);font-weight:600;margin-top:6px}
+.footer-bottom{max-width:1280px;margin:48px auto 0;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:13px;color:var(--text3)}
+@media(max-width:1024px){.footer-inner{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:768px){footer{padding:60px 24px 40px}.footer-inner{grid-template-columns:1fr 1fr}.footer-bottom{flex-direction:column;gap:12px;text-align:center}}
+/* === Write Like Me (tools/write-like-me.html) === */
+.wlm-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.page-hero{padding:132px 0 8px;text-align:center}
+.page-hero h1{font-family:var(--fd);font-size:clamp(32px,5vw,52px);line-height:1.08;margin-bottom:18px;font-weight:800;letter-spacing:-0.03em;text-wrap:balance}
+.page-hero h1 .highlight{color:var(--accent-hi);font-style:italic}
+.page-hero p{font-size:18px;color:var(--text2);max-width:600px;margin:0 auto;line-height:1.65}
+
+.wlm-input{background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:28px;margin:36px 0 0}
+.wlm-input label{display:block;font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px}
+.wlm-hint{font-size:14px;color:var(--text2);margin-bottom:12px;line-height:1.55}
+.wlm-input textarea,.wlm-input input[type=text]{width:100%;padding:14px 16px;border-radius:6px;border:1px solid var(--border2);background:var(--bg);color:var(--text);font-size:16px;font-family:var(--fb);line-height:1.6}
+.wlm-input textarea{min-height:230px;resize:vertical}
+.wlm-input textarea::placeholder,.wlm-input input::placeholder{color:var(--text3)}
+.wlm-meter{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--text2);margin:10px 0 22px}
+.wlm-meter button{background:none;border:0;padding:10px 0;margin:-10px 0;min-height:44px;color:var(--accent-hi);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.wlm-about{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.wlm-about span{font-weight:400;color:var(--text3)}
+.wlm-go{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.wlm-go .btn-primary{padding:15px 28px;font-size:16px;cursor:pointer;transition:transform .2s,background .2s}
+.wlm-private{font-size:14px;color:var(--text2);max-width:440px;line-height:1.5}
+.wlm-error{margin-top:16px;padding:12px 16px;border-radius:6px;border:1px solid var(--warning-border);background:var(--warning-subtle);color:var(--warning-text);font-size:15px}
+.wlm-error[hidden]{display:none}
+
+/* The voice file: a parchment sheet pulled out over the dark page */
+.wlm-file{margin:44px 0 0;position:relative;scroll-margin-top:92px}
+.wlm-file[hidden]{display:none}
+.wlm-tab{display:inline-block;background:var(--surface-page);color:var(--text-primary);font-weight:800;font-size:15px;letter-spacing:-0.01em;padding:10px 22px 8px;border-radius:8px 8px 0 0;border:1px solid var(--border-strong);border-bottom:0;margin-left:24px;position:relative;top:1px;z-index:1}
+.wlm-sheet{background:var(--surface-page);color:var(--text-primary);border:1px solid var(--border-strong);border-radius:10px;box-shadow:0 18px 44px rgba(0,0,0,.45);padding:32px}
+.js-settle .wlm-file:not([hidden]){animation:wlm-settle .45s var(--ease-enter) both}
+@keyframes wlm-settle{from{opacity:0;transform:translateY(14px) rotate(-.4deg)}to{opacity:1;transform:none}}
+.wlm-summary{font-size:15px;color:var(--text-secondary);margin-bottom:6px}
+.wlm-thin{font-size:14px;color:var(--warning-text);margin-bottom:6px}
+.wlm-sheet h2{font-size:24px;font-weight:800;letter-spacing:-0.025em;line-height:1.2;margin:0 0 4px}
+.wlm-sheet h3{font-size:14px;font-weight:700;color:var(--accent-text);margin:22px 0 2px}
+
+.wlm-rhythm{margin:20px 0 6px}
+.wlm-bars{display:flex;align-items:flex-end;gap:3px;height:96px;padding:0 0 1px;border-bottom:1px solid var(--border-strong)}
+.wlm-bars i{flex:1 1 0;min-width:2px;max-width:36px;background:var(--text-muted);border-radius:2px 2px 0 0}
+.wlm-bars i.s{background:var(--accent)}
+.wlm-bars i.l{background:var(--text-primary)}
+.wlm-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--text-secondary);margin-top:8px}
+.wlm-legend b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--text-muted)}
+.wlm-legend b.s{background:var(--accent)}.wlm-legend b.l{background:var(--text-primary)}
+
+.wlm-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-top:26px;align-items:start}
+.wlm-rules{list-style:none;margin:0;padding:0}
+.wlm-rules li{border-bottom:1px solid var(--border-subtle)}
+.wlm-rules label{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:12px 0;cursor:pointer;align-items:start}
+.wlm-rules input{width:18px;height:18px;margin-top:3px;accent-color:var(--accent)}
+.wlm-rule{display:block;font-size:15px;line-height:1.5;color:var(--text-primary);overflow-wrap:anywhere}
+.wlm-evidence{display:block;font-size:13px;line-height:1.45;color:var(--text-secondary);margin-top:3px}
+.wlm-rules input:not(:checked)+span .wlm-rule{color:var(--text-muted);text-decoration:line-through}
+
+.wlm-out{position:sticky;top:92px;background:var(--surface-raised);border:1px solid var(--border-default);border-radius:8px;padding:20px}
+.wlm-seg{display:flex;gap:6px;background:var(--surface-inset);padding:4px;border-radius:8px}
+.wlm-seg button{flex:1;border:0;background:transparent;color:var(--text-secondary);font:inherit;font-size:14px;font-weight:600;padding:9px 8px;border-radius:6px;cursor:pointer;line-height:1.25}
+.wlm-seg button[aria-pressed=true]{background:var(--accent-fill);color:var(--on-accent)}
+.wlm-fits{font-size:13px;color:var(--text-secondary);margin:12px 0 8px;line-height:1.45}
+.wlm-text{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--fb);font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--surface-page);border:1px solid var(--border-default);border-radius:6px;padding:14px;max-height:440px;overflow:auto;margin:0}
+.wlm-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.wlm-actions .btn-primary{padding:12px 22px;font-size:15px;cursor:pointer;box-shadow:none;transition:transform .2s,background .2s}
+.wlm-actions .wlm-secondary{background:none;border:1px solid var(--border-strong);border-radius:6px;color:var(--text-primary);font:inherit;font-size:15px;font-weight:600;padding:11px 18px;cursor:pointer}
+.wlm-actions .wlm-secondary:hover{background:var(--surface-hover)}
+.wlm-check{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--text-secondary);margin-top:12px;cursor:pointer}
+.wlm-check input{width:16px;height:16px;accent-color:var(--accent)}
+.wlm-status{font-size:14px;color:var(--text-secondary);min-height:20px;margin-top:10px}
+
+.wlm-paste{margin:56px 0 0}
+.wlm-paste h2,.wlm-next h2{font-size:clamp(24px,3.4vw,32px);font-weight:800;letter-spacing:-0.03em;line-height:1.15;margin-bottom:8px;text-wrap:balance}
+.wlm-paste>p{color:var(--text2);max-width:640px;margin-bottom:24px}
+.wlm-where{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.wlm-where section{border-top:2px solid var(--border2);padding-top:16px}
+.wlm-where h3{font-size:18px;font-weight:800;margin-bottom:8px}
+.wlm-where ol{margin:0 0 0 1.2em;color:var(--text2);font-size:15px;line-height:1.6}
+.wlm-where li{margin:4px 0}
+.wlm-checked{font-size:13px;color:var(--text3);margin-top:18px}
+
+.wlm-next{margin:64px 0 0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;border-top:1px solid var(--border);padding-top:48px}
+.wlm-next p{color:var(--text2);font-size:16px;line-height:1.65;margin-bottom:14px;max-width:56ch}
+.wlm-next .upsell{margin:0;padding:0;background:none;border:0;text-align:left}
+.wlm-next .btn-primary{display:inline-block;padding:14px 26px;font-size:16px;text-decoration:none;transition:transform .2s,background .2s}
+.wlm-fine{font-size:13px;color:var(--text3);margin-top:12px;max-width:52ch}
+.wlm-compare{list-style:none;margin:0;padding:0;font-size:15px}
+.wlm-compare li{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--border);color:var(--text2);line-height:1.45}
+.wlm-compare li:first-child{font-weight:700;color:var(--text);border-bottom-color:var(--border2)}
+.wlm-compare li span+span{color:var(--text)}
+
+.explain-section{max-width:720px;margin:64px auto 8px;line-height:1.7;padding:0 24px}
+.explain-section h2{font-size:clamp(22px,3vw,28px);font-weight:800;letter-spacing:-0.025em;line-height:1.2;margin:36px 0 12px}
+.explain-section p{margin:0 0 14px;color:var(--text2)}
+.explain-section ul{margin:12px 0 16px 1.2em;color:var(--text2)}
+.explain-section li{margin:6px 0}
+.explain-section a{color:var(--accent-hi)}
+.faq-section h2{font-weight:800;letter-spacing:-0.03em}
+
+@media(max-width:860px){
+  .wlm-cols{grid-template-columns:1fr;gap:28px}
+  .wlm-out{position:static;order:-1}
+  .wlm-where{grid-template-columns:1fr}
+  .wlm-next{grid-template-columns:1fr;gap:28px}
+}
+@media(max-width:600px){
+  .wlm-wrap{padding:0 16px}
+  .page-hero{padding-top:112px}
+  .page-hero p{font-size:16px}
+  .wlm-input{padding:20px 16px}
+  .wlm-about{grid-template-columns:1fr}
+  .wlm-sheet{padding:22px 16px}
+  .wlm-tab{margin-left:14px}
+  .wlm-bars{height:72px;gap:2px}
+  .wlm-go .btn-primary{width:100%}
+  .wlm-actions .btn-primary,.wlm-actions .wlm-secondary{flex:1 1 auto}
+}
+</style>
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/case-file.css">
+<script>window.__HEIST_PIXEL_SITE_KEY="inrn9tchl5db";window.__HEIST_PIXEL_ENDPOINT="https://app.heistbrain.com/api/track/pageview";</script>
+<script async src="https://app.heistbrain.com/pixel.js"></script>
+</head>
+<body data-theme="dark">
+<a href="#main-content" class="skip-nav">Skip to content</a>
+
+<header role="banner" data-theme="light">
+<nav id="nav">
+  <a href="/" class="nav-logo"><img class="nav-logo__mark" src="/img/heist-mark.webp" alt="" />Heist<span>.</span></a>
+  <div class="nav-links" id="nav-links">
+    <a href="/how-it-works">How It Works</a>
+    <div class="nav-dropdown">
+      <a href="/tools/" class="nav-dropdown-trigger">Tools <svg class="nav-caret-tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
+      <div class="nav-dropdown-menu">
+        <a href="/tools/hooks.html">Hook Generator</a>
+        <a href="/tools/character-counter.html">Character Counter</a>
+        <a href="/tools/brand-voice-analyzer.html">Brand Voice Analyzer</a>
+        <a href="/tools/best-time-to-post.html">Best Time to Post</a>
+        <a href="/tools/hashtag-generator.html">Hashtag Generator</a>
+        <a href="/tools/" class="see-all">See all 16 tools &rarr;</a>
+      </div>
+    </div>
+    <div class="nav-dropdown">
+      <a href="/for/" class="nav-dropdown-trigger">Solutions <svg class="nav-caret-tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
+      <div class="nav-dropdown-menu">
+        <a href="/for/agencies.html">For Agencies</a>
+        <a href="/for/coaches.html">For Coaches</a>
+        <a href="/for/consultants.html">For Consultants</a>
+        <a href="/for/ecommerce.html">For Ecommerce</a>
+        <a href="/for/fitness-creators.html">For Fitness Creators</a>
+        <a href="/for/freelancers.html">For Freelancers</a>
+        <a href="/for/real-estate.html">For Real Estate</a>
+        <a href="/for/saas.html">For SaaS</a>
+        <a href="/for/nonprofits.html">For Nonprofits</a>
+        <a href="/for/authors.html">For Authors</a>
+        <a href="/for/" class="see-all">See all solutions &rarr;</a>
+      </div>
+    </div>
+    <div class="nav-dropdown">
+      <a href="/resources/" class="nav-dropdown-trigger">Resources <svg class="nav-caret-tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
+      <div class="nav-dropdown-menu">
+        <a href="/guides/">Guides</a>
+        <a href="/benchmarks/">Benchmarks</a>
+        <a href="/blog">Blog</a>
+        <a href="/templates/">Templates</a>
+        <a href="/glossary/">Glossary</a>
+        <a href="/quiz/brand-voice.html">Brand Voice Quiz</a>
+        <a href="/resources/" class="see-all">All resources &rarr;</a>
+      </div>
+    </div>
+    <a href="/pricing">Pricing</a>
+    <a href="https://app.heistbrain.com/#login" class="nav-login">Login</a>
+    <a href="https://app.heistbrain.com/?utm_source=tools&amp;utm_medium=cta&amp;utm_content=tools-write-like-me-nav#signup" class="nav-cta">Start free trial</a>
+  </div><button class="nav-hamburger" id="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+</header>
+<div id="main-content"></div>
+
+<main>
+<div class="page-hero">
+  <div class="wlm-wrap">
+    <h1>Build <span class="highlight">writing instructions</span> for your AI</h1>
+    <p>Paste a few things you've written. Get suggested writing rules to use in ChatGPT, Claude or Gemini. Free, no sign-up.</p>
+  </div>
+</div>
+
+<div class="wlm-wrap">
+  <form class="wlm-input" id="wlm-form" novalidate>
+    <label for="wlm-samples">Your writing</label>
+    <p class="wlm-hint" id="wlm-samples-hint">Two or three pieces you'd publish again: posts, a newsletter, an article. Put a line of three hyphens (---) between pieces. Take out names and client details first.</p>
+    <textarea id="wlm-samples" aria-describedby="wlm-samples-hint wlm-count" placeholder="Paste your own writing here."></textarea>
+    <div class="wlm-meter">
+      <span id="wlm-count" role="status">0 words. 300 or more gives a steadier read.</span>
+      <button type="button" id="wlm-sample-btn">Try it with fictional sample text</button>
+    </div>
+    <div class="wlm-about">
+      <div>
+        <label for="wlm-role">What you do <span>(optional)</span></label>
+        <input type="text" id="wlm-role" maxlength="120" autocomplete="off" placeholder="Pricing consultant for small agencies">
+      </div>
+      <div>
+        <label for="wlm-audience">Who you write for <span>(optional)</span></label>
+        <input type="text" id="wlm-audience" maxlength="120" autocomplete="off" placeholder="Agency owners with 5 to 20 staff">
+      </div>
+    </div>
+    <div class="wlm-go">
+      <button type="submit" class="btn-primary" id="wlm-build">Build my instructions</button>
+      <p class="wlm-private">Your writing is analyzed in your browser. It isn't sent to Heist or to an AI model.</p>
+    </div>
+    <p class="wlm-error" id="wlm-error" role="alert" hidden></p>
+  </form>
+
+  <section class="wlm-file" id="wlm-file" data-theme="light" aria-labelledby="wlm-file-title" hidden>
+    <div class="wlm-tab">Voice file</div>
+    <div class="wlm-sheet">
+      <h2 id="wlm-file-title" tabindex="-1">What your writing does</h2>
+      <p class="wlm-summary" id="wlm-summary"></p>
+      <p class="wlm-thin" id="wlm-thin" hidden>This is a small sample, so treat the rules as a first pass. Add more writing for a steadier read.</p>
+
+      <div class="wlm-rhythm">
+        <div class="wlm-bars" id="wlm-bars" role="img"></div>
+        <div class="wlm-legend"><span><b class="s"></b>8 words or fewer</span><span><b></b>9 to 24</span><span><b class="l"></b>25 or more</span><span id="wlm-bars-note"></span></div>
+      </div>
+
+      <div class="wlm-cols">
+        <div>
+          <p class="wlm-summary">Most suggestions come from patterns in your samples. Heist adds two general writing rules. Untick anything that doesn't fit.</p>
+          <div id="wlm-rules"></div>
+        </div>
+        <div class="wlm-out">
+          <div class="wlm-seg" role="group" aria-label="Version">
+            <button type="button" id="wlm-v-short" aria-pressed="true">Short<br>for ChatGPT</button>
+            <button type="button" id="wlm-v-full" aria-pressed="false">Full<br>for Claude and Gemini</button>
+          </div>
+          <p class="wlm-fits" id="wlm-fits" role="status"></p>
+          <pre class="wlm-text" id="wlm-text" tabindex="0" aria-label="Your instructions"></pre>
+          <label class="wlm-check" id="wlm-examples-row"><input type="checkbox" id="wlm-examples" checked> Include up to three sentences from my writing as examples</label>
+          <div class="wlm-actions">
+            <button type="button" class="btn-primary" id="wlm-copy">Copy instructions</button>
+            <button type="button" class="wlm-secondary" id="wlm-download">Download .md</button>
+          </div>
+          <p class="wlm-status" id="wlm-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wlm-paste" aria-labelledby="wlm-paste-title">
+    <h2 id="wlm-paste-title">Where to paste it</h2>
+    <p>Each assistant keeps standing instructions in a different place. Paste once, then start a new chat so it takes effect.</p>
+    <div class="wlm-where">
+      <section>
+        <h3>ChatGPT</h3>
+        <ol>
+          <li>Open Settings, then Personalization.</li>
+          <li>Turn on custom instructions.</li>
+          <li>Paste the short version into the box about how ChatGPT should respond.</li>
+        </ol>
+      </section>
+      <section>
+        <h3>Claude</h3>
+        <ol>
+          <li>Create a project for your writing.</li>
+          <li>Open the project's instructions.</li>
+          <li>Paste the full version and save.</li>
+        </ol>
+      </section>
+      <section>
+        <h3>Gemini</h3>
+        <ol>
+          <li>Open Gems and create a new Gem.</li>
+          <li>Name it after what you write.</li>
+          <li>Paste the full version into its instructions.</li>
+        </ol>
+      </section>
+    </div>
+    <p class="wlm-checked">Menu names checked December 2026. These apps move things; if a step has changed, search the app's help for "custom instructions". The short version targets 1,500 characters. Check your assistant's current limit.</p>
+  </section>
+
+  <section class="wlm-next" aria-labelledby="wlm-next-title">
+    <div class="upsell">
+      <h2 id="wlm-next-title">Save your writing rules in Heist</h2>
+      <p>You can use these instructions without Heist. If you want to keep your brand profile and drafts together, save your rules in the Brain in Heist. Ask your connected Claude or ChatGPT to use that profile when drafting. Review drafts in Heist before choosing to schedule or publish.</p>
+      <a href="https://app.heistbrain.com/?utm_source=tools&amp;utm_medium=upsell&amp;utm_content=write-like-me#signup" class="btn-primary">Start free trial</a>
+      <p class="wlm-fine">7-day trial, no card. Eligible AI-chat connections are on Pro ($49/month) and higher after the trial. AI plan and permissions affect available actions. Copy your rules into Heist yourself.</p>
+    </div>
+    <ul class="wlm-compare" aria-label="Pasted instructions compared with Heist">
+      <li><span>Pasted instructions</span><span>Heist</span></li>
+      <li><span>Copy drafts manually</span><span>Ask eligible connected AI to save drafts</span></li>
+      <li><span>Keep your own records</span><span>Search saved posts in Heist</span></li>
+    </ul>
+  </section>
+</div>
+
+<section class="explain-section" id="how-it-works">
+  <h2>How to get ChatGPT closer to your writing style</h2>
+  <p>AI can produce generic writing when it has little information about your style. Specific instructions about sentence length, wording and punctuation give it more direction.</p>
+  <p>Most people can't list those rules from memory. This tool counts them. It reads your samples, measures the habits below, and writes each one as an instruction an assistant can follow.</p>
+  <h2>What the tool measures</h2>
+  <ul>
+    <li><strong>Rhythm:</strong> average sentence length, how many sentences are short or long, and how long your paragraphs run.</li>
+    <li><strong>Point of view:</strong> how often you say I, we and you, and whether you use contractions.</li>
+    <li><strong>Punctuation:</strong> questions, exclamation marks, dashes, semicolons, brackets and emoji.</li>
+    <li><strong>Shape:</strong> lists, headings, and how your pieces tend to open and close.</li>
+    <li><strong>Words:</strong> the words and phrases you repeat, and an optional list of common filler phrases that don't appear in your samples.</li>
+  </ul>
+  <p>Every suggestion shows the count behind it. A habit missing from your samples is not proof you never use it, so untick anything that doesn't fit.</p>
+  <h2>What it can't do</h2>
+  <p>It measures style, not substance. It can't tell whether a claim is true, and it can't supply your experience or opinions. It works on English prose only. The counts describe the samples you pasted, so a formal report and a casual post will give different rules. Use writing of the kind you want the assistant to produce.</p>
+  <p>The instructions are a starting point. Ask for a draft, read it aloud, and change any rule that pulls the writing away from you. No set of instructions makes an assistant's draft indistinguishable from yours.</p>
+  <h2>Related tools</h2>
+  <p>For a quick tone and reading-level profile, use the <a href="/tools/brand-voice-analyzer.html">Brand Voice Analyzer</a>. To pick a voice before you have much writing, take the <a href="/quiz/brand-voice.html">Brand Voice Quiz</a>.</p>
+</section>
+
+<div class="faq-section container">
+  <h2>Questions</h2>
+  <details class="faq-item">
+    <summary>Does my writing leave my browser?</summary>
+    <p>Your writing is analyzed in your browser without sending it to an AI model. Site analytics record tool usage, word count, whether you used the example text, and copy or download actions. Review the generated instructions before sharing them with another AI service.</p>
+  </details>
+  <details class="faq-item">
+    <summary>How much writing should I paste?</summary>
+    <p>Paste at least 120 words and six sentences. Aim for 300 words or more. Two or three separate pieces work better than one long one, because the tool can then see how you open and close.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Why are there two versions?</summary>
+    <p>Some assistants limit how long standing instructions can be. The short version targets 1,500 characters and keeps the most important rules. The full version includes every rule you left ticked and, if selected, up to three sentences from your writing as examples. Check your assistant's current limit.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Does this use AI?</summary>
+    <p>No. It counts patterns in your text with fixed rules, so the same samples always give the same result.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Where does the "avoid" list come from?</summary>
+    <p>From a fixed list of words and phrases that people commonly flag as filler, such as "delve" and "in today's world". The tool leaves out any that your samples use. The rule is off by default, because a phrase missing from your samples doesn't show that you avoid it.</p>
+  </details>
+</div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand"><a href="/" class="nav-logo"><img class="nav-logo__mark" src="/img/heist-mark.webp" alt="" />Heist<span>.</span></a><div class="footer-tagline">The brains behind the operation.</div></div>
+    <div class="footer-col"><h4>Product</h4><a href="/how-it-works#features">Features</a><a href="/pricing">Pricing</a><a href="/changelog">Changelog</a></div>
+    <div class="footer-col"><h4>Free Tools</h4><a href="/tools/hooks.html">Hook Generator</a><a href="/tools/character-counter.html">Character Counter</a><a href="/tools/brand-voice-analyzer.html">Brand Voice</a><a href="/tools/best-time-to-post.html">Best Time to Post</a><a href="/tools/" class="see-all-link">See all 16 &rarr;</a></div>
+    <div class="footer-col"><h4>Compare</h4><a href="/vs/jasper.html">vs Jasper</a><a href="/vs/buffer.html">vs Buffer</a><a href="/vs/hootsuite.html">vs Hootsuite</a></div>
+    <div class="footer-col"><h4>For</h4><a href="/for/freelancers.html">Freelancers</a><a href="/for/agencies.html">Agencies</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="/about">About</a><a href="/blog">Blog</a><a href="mailto:support@heistbrain.com">Contact</a></div>
+  </div>
+  <div class="footer-bottom"><span>&copy; 2026 Heist. All rights reserved.</span><span>Steal your time back.</span></div>
+</footer>
+
+<script src="/js/write-like-me.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var SAMPLE = [
+    "Most of my clients don't have a content problem. They have a Tuesday problem.",
+    "",
+    "Tuesday is when the week gets loud. A client calls, a proposal is due, and the post you meant to write slides to Thursday. Then to next week. I've watched this happen to smart people for eleven years, and it's never about talent.",
+    "",
+    "So here's what I tell them. Pick one question a client asked you this week and answer it in 200 words. That's the post. You don't need a hook formula. You need the answer you already gave on the phone.",
+    "",
+    "But what if nobody asked a question? Then you weren't listening. Clients ask the same five things, and they ask them in plain words. Write those words down.",
+    "",
+    "---",
+    "",
+    "I ran a workshop last month for nine consultants. I asked each of them to write down the last thing a client thanked them for. Seven wrote the same sentence: \"You made it simple.\"",
+    "",
+    "Nobody wrote \"You were thorough.\" Nobody wrote \"You used the right framework.\" They got thanked for making a hard thing easy to act on, and that's what your writing should do too.",
+    "",
+    "Here's the test I use. Read your draft out loud to someone who doesn't work in your field. If they can repeat the point back, you're done. If they can't, cut the paragraph you're proudest of. It's usually the one in the way.",
+    "",
+    "---",
+    "",
+    "A quick note on pricing, because three of you asked. I don't publish my rates, and I think that's the right call for the work I do. Every engagement starts with a 30 minute call, and I've found the number makes sense only after we both know the size of the problem.",
+    "",
+    "That isn't a trick. It's the same reason a builder won't quote a kitchen over email. So if you're wondering whether we'd be a fit, book the call. The worst outcome is that you leave with a clearer problem."
+  ].join("\n");
+
+  var state = { m: null, rules: [], version: 'short', sample: false };
+  var input = $('wlm-samples');
+  var countWords = function (t) { return (t.match(/[A-Za-z0-9]+(?:['\u2019][A-Za-z]+)*/g) || []).length; };
+
+  function updateCount() {
+    var n = countWords(input.value);
+    var msg = n.toLocaleString('en-US') + (n === 1 ? ' word. ' : ' words. ');
+    if (n === 0) msg += '300 or more gives a steadier read.';
+    else if (n < 120) msg += 'Add ' + (120 - n) + ' more to run it.';
+    else if (n < 300) msg += 'Enough to run. 300 or more gives a steadier read.';
+    else msg += 'Plenty to read.';
+    $('wlm-count').textContent = msg;
+  }
+
+  function showError(text) {
+    var el = $('wlm-error');
+    el.textContent = text;
+    el.hidden = !text;
+  }
+
+  function render() {
+    var out = WLM.compose(state.rules, state.m, {
+      role: $('wlm-role').value, audience: $('wlm-audience').value, examples: $('wlm-examples').checked, sample: state.sample
+    });
+    var text = state.version === 'short' ? out.short : out.full;
+    $('wlm-text').textContent = text;
+    var chars = text.length.toLocaleString('en-US');
+    if (state.version === 'short') {
+      $('wlm-fits').textContent = chars + ' of 1,500 characters. ' + (out.shortCount < out.activeCount
+        ? out.shortCount + ' of ' + out.activeCount + ' rules fit. Untick the ones you need least, or use the full version.'
+        : 'All ' + out.activeCount + ' rules fit.');
+    } else {
+      $('wlm-fits').textContent = chars + ' characters, ' + out.activeCount + ' rules' + ($('wlm-examples').checked && state.m.examples.length ? ', ' + state.m.examples.length + ' example sentences.' : '.');
+    }
+    $('wlm-examples-row').style.display = state.version === 'full' && state.m.examples.length ? '' : 'none';
+    $('wlm-v-short').setAttribute('aria-pressed', String(state.version === 'short'));
+    $('wlm-v-full').setAttribute('aria-pressed', String(state.version === 'full'));
+    $('wlm-status').textContent = '';
+    return text;
+  }
+
+  function renderRules() {
+    var host = $('wlm-rules');
+    host.textContent = '';
+    var groups = [];
+    state.rules.forEach(function (r) { if (groups.indexOf(r.group) === -1) groups.push(r.group); });
+    groups.forEach(function (g) {
+      var h = document.createElement('h3');
+      h.textContent = g;
+      host.appendChild(h);
+      var ul = document.createElement('ul');
+      ul.className = 'wlm-rules';
+      state.rules.filter(function (r) { return r.group === g; }).forEach(function (r) {
+        var li = document.createElement('li');
+        var label = document.createElement('label');
+        var box = document.createElement('input');
+        box.type = 'checkbox';
+        box.checked = r.on;
+        box.addEventListener('change', function () { r.on = box.checked; render(); });
+        var wrap = document.createElement('span');
+        var rule = document.createElement('span');
+        rule.className = 'wlm-rule';
+        rule.textContent = r.rule;
+        var ev = document.createElement('span');
+        ev.className = 'wlm-evidence';
+        ev.textContent = r.evidence;
+        wrap.appendChild(rule); wrap.appendChild(ev);
+        label.appendChild(box); label.appendChild(wrap);
+        li.appendChild(label); ul.appendChild(li);
+      });
+      host.appendChild(ul);
+    });
+  }
+
+  function renderBars(m) {
+    var host = $('wlm-bars');
+    host.textContent = '';
+    var shown = m.lengths.slice(0, 90);
+    var top = Math.max(30, Math.max.apply(null, shown));
+    shown.forEach(function (n) {
+      var bar = document.createElement('i');
+      bar.style.height = Math.max(4, Math.round((n / top) * 100)) + '%';
+      if (n <= 8) bar.className = 's'; else if (n >= 25) bar.className = 'l';
+      host.appendChild(bar);
+    });
+    host.setAttribute('aria-label', 'Sentence lengths in order. Average ' + (Math.round(m.avgSentence * 10) / 10) + ' words, ' +
+      Math.round(m.shortShare * 100) + '% are 8 words or fewer, ' + Math.round(m.longShare * 100) + '% are 25 or more.');
+    $('wlm-bars-note').textContent = m.lengths.length > 90 ? 'First 90 of ' + m.lengths.length + ' sentences shown.' : 'One bar per sentence, in order.';
+  }
+
+  function build(e) {
+    if (e) e.preventDefault();
+    var m = WLM.analyze(input.value);
+    if (!m.ok) {
+      $('wlm-file').hidden = true;
+      if (m.reason === 'empty') showError('Paste some of your own writing first, or try the sample text.');
+      else if (m.reason === 'language') showError('This tool reads English prose only. Its counts would be wrong for other languages.');
+      else showError('Paste at least 120 words and six sentences. Aim for 300 words or more.');
+      input.focus();
+      return;
+    }
+    showError('');
+    state.m = m;
+    state.rules = WLM.buildRules(m);
+    $('wlm-summary').textContent = m.words.toLocaleString('en-US') + ' words, ' + m.sentences + ' sentences, ' +
+      m.samples + (m.samples === 1 ? ' piece' : ' pieces') + (state.sample ? '. This is fictional sample text, not your writing.' : '.');
+    $('wlm-thin').hidden = !m.thin;
+    renderBars(m);
+    renderRules();
+    render();
+    var file = $('wlm-file');
+    document.documentElement.classList.add('js-settle');
+    file.hidden = false;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    file.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    $('wlm-file-title').focus({ preventScroll: true });
+    if (window.gtag) {
+      gtag('event', 'tool_used', { tool: 'write-like-me', word_count: m.words, sample_text: state.sample });
+    }
+  }
+
+  function copy() {
+    var text = $('wlm-text').textContent;
+    var status = $('wlm-status');
+    var done = function () {
+      status.textContent = 'Copied. Paste it using the steps below.';
+      if (window.gtag) gtag('event', 'instructions_copied', { tool: 'write-like-me', version: state.version, sample_text: state.sample });
+    };
+    var fallback = function () {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      ta.remove();
+      if (ok) done(); else status.textContent = 'Couldn\'t copy. Select the text above and copy it yourself.';
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  }
+
+  function download() {
+    var out = WLM.compose(state.rules, state.m, { role: $('wlm-role').value, audience: $('wlm-audience').value, examples: $('wlm-examples').checked, sample: state.sample });
+    var blob = new Blob([out.full + '\n'], { type: 'text/markdown' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'how-to-write-as-me.md';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    $('wlm-status').textContent = 'Downloaded the full version as how-to-write-as-me.md.';
+    if (window.gtag) gtag('event', 'instructions_downloaded', { tool: 'write-like-me', sample_text: state.sample });
+  }
+
+  input.addEventListener('input', function () { state.sample = false; updateCount(); });
+  $('wlm-sample-btn').addEventListener('click', function () {
+    input.value = SAMPLE; state.sample = true; updateCount(); build();
+  });
+  $('wlm-form').addEventListener('submit', build);
+  $('wlm-v-short').addEventListener('click', function () { state.version = 'short'; render(); });
+  $('wlm-v-full').addEventListener('click', function () { state.version = 'full'; render(); });
+  $('wlm-examples').addEventListener('change', render);
+  ['wlm-role', 'wlm-audience'].forEach(function (id) { $(id).addEventListener('input', function () { if (state.m) render(); }); });
+  $('wlm-copy').addEventListener('click', copy);
+  $('wlm-download').addEventListener('click', download);
+  updateCount();
+})();
+
+document.getElementById('nav-hamburger')?.addEventListener('click', () => document.getElementById('nav-links')?.classList.toggle('open'));
+document.querySelectorAll('#nav-links a').forEach(a => {
+  if (!a.classList.contains('nav-dropdown-trigger')) {
+    a.addEventListener('click', () => document.getElementById('nav-links')?.classList.remove('open'));
+  }
+});
+
+// Mobile dropdown toggle
+document.querySelectorAll('.nav-dropdown-trigger').forEach(trigger => {
+  trigger.addEventListener('click', e => {
+    if (window.innerWidth <= 768) {
+      e.preventDefault();
+      const dd = trigger.parentElement;
+      dd.classList.toggle('open');
+    }
+  });
+});
+</script>
+<script>
+// Heist conversion tracking — app CTA clicks
+(function(){
+  if (!window.gtag) return;
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a');
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    if (href.indexOf('app.heistbrain.com') === -1) return;
+    var ctaText = (link.textContent || '').trim().slice(0, 60);
+    var ctaLocation = 'other';
+    if (link.closest('.nav-cta, nav')) ctaLocation = 'nav';
+    else if (link.closest('.blog-post-cta')) ctaLocation = 'blog-post-end';
+    else if (link.closest('.blog-post-cta-mid')) ctaLocation = 'blog-post-mid';
+    else if (link.closest('.upsell')) ctaLocation = 'tool-upsell';
+    else if (link.closest('footer')) ctaLocation = 'footer';
+    else if (link.closest('.page-hero, .hero')) ctaLocation = 'hero';
+    gtag('event', 'sign_up_started', {
+      cta_text: ctaText,
+      cta_location: ctaLocation,
+      page_path: window.location.pathname,
+      destination: href.indexOf('#signup') !== -1 ? 'signup' : (href.indexOf('#login') !== -1 ? 'login' : 'app_root')
+    });
+  }, true);
+})();
+</script>
+</body>
+</html>
