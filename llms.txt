@@ -25,5 +25,6 @@ Last reviewed: 2026-12-23. The AI connection, publishing and trial lines were ch
 - [Solutions](https://heistbrain.com/for/): consultants, coaches, freelancers, small agencies and more
 - [Comparisons](https://heistbrain.com/vs/): Heist compared with other tools
 - [Free tools](https://heistbrain.com/tools/) and [templates](https://heistbrain.com/templates/): no-signup planning tools and content calendar templates
+- [Write Like Me](https://heistbrain.com/tools/write-like-me.html): free browser tool that turns your own writing samples into instructions for ChatGPT, Claude or Gemini. No AI call, text stays in the browser.
 - [Guides](https://heistbrain.com/guides/) and [blog](https://heistbrain.com/blog): content planning guides and product notes
 - [About](https://heistbrain.com/about)
