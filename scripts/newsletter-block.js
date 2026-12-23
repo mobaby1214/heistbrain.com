@@ -33,7 +33,7 @@ const ROOT = path.join(__dirname, '..');
 const CHECK = process.argv.includes('--check');
 
 // ---- The form (single source) ---------------------------------------------
-const ACTION = 'https://app.heistbrain.com/newsletter/41cace1f-0a40-4cf7-af34-8113df2d92d3/subscribe';
+const ACTION = 'https://app.kit.com/forms/10376154/subscriptions';
 // The server stores this sentence as the consent the person saw. Do not reword it here alone.
 const CONSENT = 'I want to get this newsletter by email. I can unsubscribe at any time.';
 const BUTTON = 'Send me the next issue';
@@ -44,7 +44,7 @@ const FINE = 'You&rsquo;ll get a confirmation email first. Only people who sign 
 const FORM = `<form class="nl-form" method="post" action="${ACTION}">
     <label class="nl-field-label" for="nl-email">Email address</label>
     <div class="nl-row">
-      <input class="nl-input" type="email" id="nl-email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com">
+      <input class="nl-input" type="email" id="nl-email" name="email_address" required autocomplete="email" inputmode="email" placeholder="you@example.com">
       <button class="nl-button" type="submit">${BUTTON}</button>
     </div>
     <div class="nl-hp" aria-hidden="true">
