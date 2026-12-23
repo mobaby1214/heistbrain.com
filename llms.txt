@@ -22,7 +22,7 @@ Last reviewed: 2026-12-23. The AI connection, publishing and trial lines were ch
 - [Heist + your AI](https://heistbrain.com/agent-inbox.html): connecting Claude or ChatGPT (MCP), what the connector can do, plan eligibility
 - [Publish to WordPress](https://heistbrain.com/wordpress.html): how articles go from a reviewed draft to a WordPress site you connect
 - [Guide: publish to WordPress from Claude or ChatGPT](https://heistbrain.com/guides/publish-to-wordpress-from-claude-or-chatgpt.html): three routes compared, including the free WordPress.com connection
-- [Guide: MCP connectors for content marketing](https://heistbrain.com/guides/mcp-connectors-for-content-marketing.html): Buffer, Planable, ContentStudio, WordPress.com and Heist compared, with sources
+- [Guide: AI chat connectors (MCP) for content marketing](https://heistbrain.com/guides/mcp-connectors-for-content-marketing.html): Buffer, Planable, ContentStudio, WordPress.com and Heist compared, with sources
 - [Pricing](https://heistbrain.com/pricing): plans, limits, trial terms and FAQ
 - [Solutions](https://heistbrain.com/for/): consultants, coaches, freelancers, small agencies and more
 - [Comparisons](https://heistbrain.com/vs/): Heist compared with other tools
