@@ -823,6 +823,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://heistbrain.com/newsletter</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://heistbrain.com/tools/write-like-me.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
