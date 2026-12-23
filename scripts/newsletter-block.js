@@ -38,7 +38,7 @@ const ACTION = 'https://app.heistbrain.com/newsletter/41cace1f-0a40-4cf7-af34-81
 const CONSENT = 'I want to get this newsletter by email. I can unsubscribe at any time.';
 const BUTTON = 'Send me the next issue';
 const LABEL = 'Heist newsletter';
-const PROMISE = 'One short email every Tuesday with one thing you can paste into Claude or ChatGPT so the draft sounds like you wrote it.';
+const PROMISE = 'One short email every Tuesday with one thing to try in Claude or ChatGPT to help your drafts sound more like you.';
 const FINE = 'You&rsquo;ll get a confirmation email first. Only people who sign up here get the newsletter, and every issue has a one-click unsubscribe.';
 
 const FORM = `<form class="nl-form" method="post" action="${ACTION}">
