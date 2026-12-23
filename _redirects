@@ -2,6 +2,7 @@
 /privacy    /privacy.html   200
 /terms      /terms.html     200
 /about      /about.html     200
+/wordpress  /wordpress.html 200
 /blog       /blog.html      200
 /changelog  /changelog.html 200
 /blog/*     /blog/:splat    200
