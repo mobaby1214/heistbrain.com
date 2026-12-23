@@ -4,15 +4,15 @@
 <script>/* heist_test opt-out: ?heist_test=1 marks this browser as our own test traffic (GA off); ?heist_test=0 clears it */try{var hq=location.search;if(/[?&]heist_test=1\b/.test(hq))localStorage.setItem('heist_test','1');if(/[?&]heist_test=0\b/.test(hq))localStorage.removeItem('heist_test');if(localStorage.getItem('heist_test')==='1')window['ga-disable-G-C4JK66ZQ43']=true;}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Make ChatGPT or Claude Write Like You: Free Instructions Builder | Heist</title>
-<meta name="description" content="Paste your own writing and get ready-to-paste instructions that make ChatGPT, Claude or Gemini write in your voice. Free, no sign-up, runs in your browser.">
+<title>Write Like Me: Free AI Voice Instructions | Heist</title>
+<meta name="description" content="Turn your writing samples into editable instructions for ChatGPT, Claude or Gemini. Free, no sign-up. Analyze your writing in your browser.">
 <meta name="author" content="Heist">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#F3EEE3">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Make ChatGPT or Claude Write Like You: Free Instructions Builder">
-<meta property="og:description" content="Paste your writing. Get instructions that make your AI write in your voice.">
+<meta property="og:title" content="Write Like Me: Free AI Voice Instructions">
+<meta property="og:description" content="Turn your writing samples into editable instructions for ChatGPT, Claude or Gemini.">
 <meta property="og:url" content="https://heistbrain.com/tools/write-like-me.html">
 <meta property="og:site_name" content="Heist">
 <meta property="og:image" content="https://heistbrain.com/og-image.png?v=2">
@@ -20,8 +20,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@heistbrain">
-<meta name="twitter:title" content="Make ChatGPT or Claude Write Like You: Free Instructions Builder">
-<meta name="twitter:description" content="Paste your writing. Get instructions that make your AI write in your voice.">
+<meta name="twitter:title" content="Write Like Me: Free AI Voice Instructions">
+<meta name="twitter:description" content="Turn your writing samples into editable instructions for ChatGPT, Claude or Gemini.">
 <meta name="twitter:image" content="https://heistbrain.com/og-image.png?v=2">
 <link rel="canonical" href="https://heistbrain.com/tools/write-like-me.html">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
@@ -32,13 +32,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "WebApplication", "name": "Write Like Me: AI voice instructions builder", "url": "https://heistbrain.com/tools/write-like-me.html", "description": "Free browser tool that measures your writing samples and turns them into instructions for ChatGPT, Claude or Gemini.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "creator": {"@type": "Organization", "name": "Heist"}}
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Write Like Me: AI voice instructions builder", "url": "https://heistbrain.com/tools/write-like-me.html", "description": "Free browser tool that turns your writing samples into editable instructions for ChatGPT, Claude or Gemini.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "creator": {"@type": "Organization", "name": "Heist"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://heistbrain.com/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://heistbrain.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "Write Like Me", "item": "https://heistbrain.com/tools/write-like-me.html"}]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does my writing leave my browser?", "acceptedAnswer": {"@type": "Answer", "text": "No. The analysis is JavaScript running on this page. Your text and your instructions aren't sent to Heist or to an AI model. Site analytics record that the tool was used and how many words were analyzed, nothing else."}}, {"@type": "Question", "name": "How much writing should I paste?", "acceptedAnswer": {"@type": "Answer", "text": "At least 120 words to run at all, and 300 or more for a steadier read. Two or three separate pieces work better than one long one, because the tool can then see how you open and close."}}, {"@type": "Question", "name": "Why are there two versions?", "acceptedAnswer": {"@type": "Answer", "text": "ChatGPT's custom instructions box has a character limit, so the short version keeps the most important rules and stays under 1,500 characters. Claude projects, Gemini Gems and ChatGPT projects take longer instructions, so the full version includes every rule and three of your own sentences as examples."}}, {"@type": "Question", "name": "Does this use AI?", "acceptedAnswer": {"@type": "Answer", "text": "No. It counts patterns in your text with fixed rules, so the same samples always give the same result."}}, {"@type": "Question", "name": "Where does the \"never use\" list come from?", "acceptedAnswer": {"@type": "Answer", "text": "From a fixed list of words and phrases that people commonly flag as AI filler, such as \"delve\" and \"in today's world\". The tool checks each one against your samples and leaves out any you use yourself."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does my writing leave my browser?", "acceptedAnswer": {"@type": "Answer", "text": "Your writing is analyzed in your browser without sending it to an AI model. Site analytics record tool usage, word count, whether you used the example text, and copy or download actions. Review the generated instructions before sharing them with another AI service."}}, {"@type": "Question", "name": "How much writing should I paste?", "acceptedAnswer": {"@type": "Answer", "text": "Paste at least 120 words and six sentences. Aim for 300 words or more. Two or three separate pieces work better than one long one, because the tool can then see how you open and close."}}, {"@type": "Question", "name": "Why are there two versions?", "acceptedAnswer": {"@type": "Answer", "text": "Some assistants limit how long standing instructions can be. The short version targets 1,500 characters and keeps the most important rules. The full version includes every rule you left ticked and, if selected, up to three sentences from your writing as examples. Check your assistant's current limit."}}, {"@type": "Question", "name": "Does this use AI?", "acceptedAnswer": {"@type": "Answer", "text": "No. It counts patterns in your text with fixed rules, so the same samples always give the same result."}}, {"@type": "Question", "name": "Where does the \"avoid\" list come from?", "acceptedAnswer": {"@type": "Answer", "text": "From a fixed list of words and phrases that people commonly flag as filler, such as \"delve\" and \"in today's world\". The tool leaves out any that your samples use. The rule is off by default, because a phrase missing from your samples doesn't show that you avoid it."}}]}
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C4JK66ZQ43"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-C4JK66ZQ43');</script>
@@ -262,8 +262,8 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:40px
 <main>
 <div class="page-hero">
   <div class="wlm-wrap">
-    <h1>Make your AI <span class="highlight">write like you</span></h1>
-    <p>Paste a few things you wrote. Get instructions to paste into ChatGPT, Claude or Gemini. Free, no sign-up, and your writing stays in your browser.</p>
+    <h1>Build <span class="highlight">writing instructions</span> for your AI</h1>
+    <p>Paste a few things you've written. Get suggested writing rules to use in ChatGPT, Claude or Gemini. Free, no sign-up.</p>
   </div>
 </div>
 
@@ -274,7 +274,7 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:40px
     <textarea id="wlm-samples" aria-describedby="wlm-samples-hint wlm-count" placeholder="Paste your own writing here."></textarea>
     <div class="wlm-meter">
       <span id="wlm-count" role="status">0 words. 300 or more gives a steadier read.</span>
-      <button type="button" id="wlm-sample-btn">Try it with sample text</button>
+      <button type="button" id="wlm-sample-btn">Try it with fictional sample text</button>
     </div>
     <div class="wlm-about">
       <div>
@@ -288,7 +288,7 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:40px
     </div>
     <div class="wlm-go">
       <button type="submit" class="btn-primary" id="wlm-build">Build my instructions</button>
-      <p class="wlm-private">Code on this page reads your text. It isn't sent to Heist or to any AI.</p>
+      <p class="wlm-private">Your writing is analyzed in your browser. It isn't sent to Heist or to an AI model.</p>
     </div>
     <p class="wlm-error" id="wlm-error" role="alert" hidden></p>
   </form>
@@ -307,7 +307,7 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:40px
 
       <div class="wlm-cols">
         <div>
-          <p class="wlm-summary">Each rule comes from a count of your text. Untick any you don't want.</p>
+          <p class="wlm-summary">Most suggestions come from patterns in your samples. Heist adds two general writing rules. Untick anything that doesn't fit.</p>
           <div id="wlm-rules"></div>
         </div>
         <div class="wlm-out">
@@ -317,7 +317,7 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:40px
           </div>
           <p class="wlm-fits" id="wlm-fits" role="status"></p>
           <pre class="wlm-text" id="wlm-text" tabindex="0" aria-label="Your instructions"></pre>
-          <label class="wlm-check" id="wlm-examples-row"><input type="checkbox" id="wlm-examples" checked> Include three of my own sentences as examples</label>
+          <label class="wlm-check" id="wlm-examples-row"><input type="checkbox" id="wlm-examples" checked> Include up to three sentences from my writing as examples</label>
           <div class="wlm-actions">
             <button type="button" class="btn-primary" id="wlm-copy">Copy instructions</button>
             <button type="button" class="wlm-secondary" id="wlm-download">Download .md</button>
@@ -357,29 +357,27 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:40px
         </ol>
       </section>
     </div>
-    <p class="wlm-checked">Menu names checked December 2026. These apps move things; if a step has changed, search the app's help for "custom instructions". ChatGPT's box held 1,500 characters on Free and Go plans and 5,000 on paid plans when checked.</p>
+    <p class="wlm-checked">Menu names checked December 2026. These apps move things; if a step has changed, search the app's help for "custom instructions". The short version targets 1,500 characters. Check your assistant's current limit.</p>
   </section>
 
   <section class="wlm-next" aria-labelledby="wlm-next-title">
     <div class="upsell">
-      <h2 id="wlm-next-title">Give these rules a permanent home</h2>
-      <p>Pasted instructions help the one assistant you pasted them into. They don't know what you published last month.</p>
-      <p>Heist keeps your voice in one place, called the Brain. Connect your Claude or ChatGPT and it can use the Brain as context when it drafts. Drafts land in a review queue for you to check before anything is scheduled.</p>
+      <h2 id="wlm-next-title">Save your writing rules in Heist</h2>
+      <p>You can use these instructions without Heist. If you want to keep your brand profile and drafts together, save your rules in the Brain in Heist. Ask your connected Claude or ChatGPT to use that profile when drafting. Review drafts in Heist before choosing to schedule or publish.</p>
       <a href="https://app.heistbrain.com/?utm_source=tools&amp;utm_medium=upsell&amp;utm_content=write-like-me#signup" class="btn-primary">Start free trial</a>
-      <p class="wlm-fine">7-day trial of Pro, no card. Heist can't see what you pasted above, so copy your instructions into Brand Voice / Tone in the Brain yourself.</p>
+      <p class="wlm-fine">7-day trial, no card. Eligible AI-chat connections are on Pro ($49/month) and higher after the trial. AI plan and permissions affect available actions. Copy your rules into Heist yourself.</p>
     </div>
     <ul class="wlm-compare" aria-label="Pasted instructions compared with Heist">
       <li><span>Pasted instructions</span><span>Heist</span></li>
-      <li><span>Live in one assistant</span><span>One Brain your connected AI can read</span></li>
-      <li><span>You copy drafts out by hand</span><span>Drafts land in a review queue</span></li>
-      <li><span>No record of past posts</span><span>Your saved posts, searchable</span></li>
+      <li><span>Copy drafts manually</span><span>Ask eligible connected AI to save drafts</span></li>
+      <li><span>Keep your own records</span><span>Search saved posts in Heist</span></li>
     </ul>
   </section>
 </div>
 
 <section class="explain-section" id="how-it-works">
-  <h2>How to make ChatGPT write like you</h2>
-  <p>An assistant writes in its own default style until you tell it otherwise. Telling it "sound like me" doesn't work, because it has no idea what you sound like. What works is specific rules: how long your sentences run, whether you say "I", which punctuation you never use.</p>
+  <h2>How to get ChatGPT closer to your writing style</h2>
+  <p>AI can produce generic writing when it has little information about your style. Specific instructions about sentence length, wording and punctuation give it more direction.</p>
   <p>Most people can't list those rules from memory. This tool counts them. It reads your samples, measures the habits below, and writes each one as an instruction an assistant can follow.</p>
   <h2>What the tool measures</h2>
   <ul>
@@ -387,9 +385,9 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:40px
     <li><strong>Point of view:</strong> how often you say I, we and you, and whether you use contractions.</li>
     <li><strong>Punctuation:</strong> questions, exclamation marks, dashes, semicolons, brackets and emoji.</li>
     <li><strong>Shape:</strong> lists, headings, and how your pieces tend to open and close.</li>
-    <li><strong>Words:</strong> the words and phrases you repeat, and a list of common AI filler that appears nowhere in your samples.</li>
+    <li><strong>Words:</strong> the words and phrases you repeat, and an optional list of common filler phrases that don't appear in your samples.</li>
   </ul>
-  <p>Every rule shows the count behind it. If a count looks wrong for you, untick the rule.</p>
+  <p>Every suggestion shows the count behind it. A habit missing from your samples is not proof you never use it, so untick anything that doesn't fit.</p>
   <h2>What it can't do</h2>
   <p>It measures style, not substance. It can't tell whether a claim is true, and it can't supply your experience or opinions. It works on English prose only. The counts describe the samples you pasted, so a formal report and a casual post will give different rules. Use writing of the kind you want the assistant to produce.</p>
   <p>The instructions are a starting point. Ask for a draft, read it aloud, and change any rule that pulls the writing away from you. No set of instructions makes an assistant's draft indistinguishable from yours.</p>
@@ -401,23 +399,23 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:40px
   <h2>Questions</h2>
   <details class="faq-item">
     <summary>Does my writing leave my browser?</summary>
-    <p>No. The analysis is JavaScript running on this page. Your text and your instructions aren't sent to Heist or to an AI model. Site analytics record that the tool was used and how many words were analyzed, nothing else.</p>
+    <p>Your writing is analyzed in your browser without sending it to an AI model. Site analytics record tool usage, word count, whether you used the example text, and copy or download actions. Review the generated instructions before sharing them with another AI service.</p>
   </details>
   <details class="faq-item">
     <summary>How much writing should I paste?</summary>
-    <p>At least 120 words to run at all, and 300 or more for a steadier read. Two or three separate pieces work better than one long one, because the tool can then see how you open and close.</p>
+    <p>Paste at least 120 words and six sentences. Aim for 300 words or more. Two or three separate pieces work better than one long one, because the tool can then see how you open and close.</p>
   </details>
   <details class="faq-item">
     <summary>Why are there two versions?</summary>
-    <p>ChatGPT's custom instructions box has a character limit, so the short version keeps the most important rules and stays under 1,500 characters. Claude projects, Gemini Gems and ChatGPT projects take longer instructions, so the full version includes every rule and three of your own sentences as examples.</p>
+    <p>Some assistants limit how long standing instructions can be. The short version targets 1,500 characters and keeps the most important rules. The full version includes every rule you left ticked and, if selected, up to three sentences from your writing as examples. Check your assistant's current limit.</p>
   </details>
   <details class="faq-item">
     <summary>Does this use AI?</summary>
     <p>No. It counts patterns in your text with fixed rules, so the same samples always give the same result.</p>
   </details>
   <details class="faq-item">
-    <summary>Where does the "never use" list come from?</summary>
-    <p>From a fixed list of words and phrases that people commonly flag as AI filler, such as "delve" and "in today's world". The tool checks each one against your samples and leaves out any you use yourself.</p>
+    <summary>Where does the "avoid" list come from?</summary>
+    <p>From a fixed list of words and phrases that people commonly flag as filler, such as "delve" and "in today's world". The tool leaves out any that your samples use. The rule is off by default, because a phrase missing from your samples doesn't show that you avoid it.</p>
   </details>
 </div>
 </main>
@@ -431,7 +429,7 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:40px
     <div class="footer-col"><h4>For</h4><a href="/for/freelancers.html">Freelancers</a><a href="/for/agencies.html">Agencies</a></div>
     <div class="footer-col"><h4>Company</h4><a href="/about">About</a><a href="/blog">Blog</a><a href="mailto:support@heistbrain.com">Contact</a></div>
   </div>
-  <div class="footer-bottom"><span>&copy; 2026 HeistBrain. All rights reserved.</span><span>Steal your time back.</span></div>
+  <div class="footer-bottom"><span>&copy; 2026 Heist. All rights reserved.</span><span>Steal your time back.</span></div>
 </footer>
 
 <script src="/js/write-like-me.js"></script>
@@ -484,7 +482,7 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:40px
 
   function render() {
     var out = WLM.compose(state.rules, state.m, {
-      role: $('wlm-role').value, audience: $('wlm-audience').value, examples: $('wlm-examples').checked
+      role: $('wlm-role').value, audience: $('wlm-audience').value, examples: $('wlm-examples').checked, sample: state.sample
     });
     var text = state.version === 'short' ? out.short : out.full;
     $('wlm-text').textContent = text;
@@ -559,7 +557,7 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:40px
       $('wlm-file').hidden = true;
       if (m.reason === 'empty') showError('Paste some of your own writing first, or try the sample text.');
       else if (m.reason === 'language') showError('This tool reads English prose only. Its counts would be wrong for other languages.');
-      else showError('That\'s ' + m.words + ' words. Paste at least 120 words in full sentences so there\'s enough to measure.');
+      else showError('Paste at least 120 words and six sentences. Aim for 300 words or more.');
       input.focus();
       return;
     }
@@ -567,7 +565,7 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:40px
     state.m = m;
     state.rules = WLM.buildRules(m);
     $('wlm-summary').textContent = m.words.toLocaleString('en-US') + ' words, ' + m.sentences + ' sentences, ' +
-      m.samples + (m.samples === 1 ? ' piece' : ' pieces') + (state.sample ? '. This is the sample text, not your writing.' : '.');
+      m.samples + (m.samples === 1 ? ' piece' : ' pieces') + (state.sample ? '. This is fictional sample text, not your writing.' : '.');
     $('wlm-thin').hidden = !m.thin;
     renderBars(m);
     renderRules();
@@ -603,7 +601,7 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:40px
   }
 
   function download() {
-    var out = WLM.compose(state.rules, state.m, { role: $('wlm-role').value, audience: $('wlm-audience').value, examples: $('wlm-examples').checked });
+    var out = WLM.compose(state.rules, state.m, { role: $('wlm-role').value, audience: $('wlm-audience').value, examples: $('wlm-examples').checked, sample: state.sample });
     var blob = new Blob([out.full + '\n'], { type: 'text/markdown' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);

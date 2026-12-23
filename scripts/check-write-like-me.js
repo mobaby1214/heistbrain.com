@@ -41,8 +41,8 @@ check('reads a casual first-person sample', () => {
   const rules = W.buildRules(m);
   assert.match(rule(rules, 'contractions').rule, /^Use contractions/);
   assert.match(rule(rules, 'person').rule, /first person/);
-  assert.match(rule(rules, 'dashes').rule, /Don't use em dashes/);
-  assert.match(rule(rules, 'exclaim').rule, /^No exclamation/);
+  assert.match(rule(rules, 'dashes').rule, /avoid em dashes/);
+  assert.match(rule(rules, 'exclaim').rule, /avoid exclamation marks/);
 });
 
 check('reads a formal third-person sample the other way', () => {
@@ -50,7 +50,7 @@ check('reads a formal third-person sample the other way', () => {
   assert.ok(m.ok);
   assert.ok(m.avgSentence > 20);
   const rules = W.buildRules(m);
-  assert.match(rule(rules, 'contractions').rule, /^Don't use contractions/);
+  assert.match(rule(rules, 'contractions').rule, /avoid contractions/);
   assert.match(rule(rules, 'person').rule, /third person/);
   assert.strictEqual(rule(rules, 'semicolons'), undefined, 'semicolons are used, so no ban');
   assert.ok(!rule(rules, 'never').rule.includes('furthermore'), 'a word the writer uses is not banned');
@@ -69,6 +69,8 @@ check('short version stays inside the character limit and keeps the truth rule',
   const out = W.compose(rules, m, { role: 'A'.repeat(120), audience: 'B'.repeat(120) });
   assert.ok(out.short.length <= 1500, 'short is ' + out.short.length);
   assert.match(out.short, /Never invent facts/);
+  assert.match(out.short, /Check the draft against these preferences before returning it\.$/);
+  assert.match(out.full, /Check the draft against these preferences before returning it\.$/);
   assert.ok(out.full.length > out.short.length);
 });
 
@@ -77,8 +79,17 @@ check('unticked rules and examples leave the output', () => {
   const rules = W.buildRules(m);
   rule(rules, 'exclaim').on = false;
   const out = W.compose(rules, m, { examples: false });
-  assert.ok(!out.full.includes('No exclamation marks'));
+  assert.ok(!out.full.includes('exclamation marks'));
   assert.ok(!out.full.includes('Sentences I wrote'));
+});
+
+check('the avoid list is off by default and sample output is labelled', () => {
+  const m = W.analyze(casual);
+  const rules = W.buildRules(m);
+  assert.strictEqual(rule(rules, 'never').on, false);
+  assert.ok(!W.compose(rules, m, {}).full.includes('Avoid these phrases'));
+  assert.match(W.compose(rules, m, { sample: true }).short, /^Fictional sample/);
+  assert.ok(!/^Fictional/.test(W.compose(rules, m, {}).short));
 });
 
 check('same input gives the same output', () => {

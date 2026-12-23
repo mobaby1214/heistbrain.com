@@ -243,8 +243,8 @@
   function readingLabel(flesch) {
     if (flesch >= 80) return 'conversational, easy to read aloud';
     if (flesch >= 65) return 'plain English';
-    if (flesch >= 50) return 'fairly formal';
-    return 'dense and technical';
+    if (flesch >= 50) return 'moderately complex';
+    return 'more complex';
   }
 
   function buildRules(m) {
@@ -282,7 +282,7 @@
       'Per 100 words: I/my ' + round(m.i, 1) + ', we/our ' + round(m.we, 1) + ', you/your ' + round(m.you, 1) + '.', 2);
 
     if (m.contractions >= 1.5) add('contractions', 'Point of view', 'Use contractions: don\'t, it\'s, you\'re.', round(m.contractions, 1) + ' contractions per 100 words.', 3);
-    else if (m.contractions < 0.3) add('contractions', 'Point of view', 'Don\'t use contractions. Write "do not" and "it is".', round(m.contractions, 1) + ' contractions per 100 words.', 3);
+    else if (m.contractions < 0.3) add('contractions', 'Point of view', 'Prefer to avoid contractions unless the task calls for them.', round(m.contractions, 1) + ' contractions per 100 words.', 3);
     else add('contractions', 'Point of view', 'Use a contraction now and then, not in every sentence.', round(m.contractions, 1) + ' contractions per 100 words.', 5);
 
     add('reading', 'Point of view', 'Keep the wording ' + readingLabel(m.flesch) + '.', 'Flesch reading ease ' + Math.round(m.flesch) + ' (higher is easier; 60 to 70 is plain English).', 5);
@@ -293,49 +293,53 @@
 
     // Punctuation
     if (m.questionShare >= 0.08) add('questions', 'Punctuation', 'Ask the reader a question now and then, about one sentence in ' + oneIn(m.questionShare) + '.', pct(m.questionShare) + ' of sentences are questions.', 5);
-    else if (m.questionShare === 0 && m.sentences >= 15) add('questions', 'Punctuation', 'Don\'t ask rhetorical questions.', 'No questions in ' + m.sentences + ' sentences.', 6);
+    else if (m.questionShare === 0 && m.sentences >= 15) add('questions', 'Punctuation', 'Prefer to avoid rhetorical questions unless the task calls for them.', 'No questions in ' + m.sentences + ' sentences.', 6);
 
-    if (m.exclaimShare === 0) add('exclaim', 'Punctuation', 'No exclamation marks.', 'None in ' + m.sentences + ' sentences.', 3);
+    if (m.exclaimShare === 0) add('exclaim', 'Punctuation', 'Prefer to avoid exclamation marks unless the task calls for them.', 'None in ' + m.sentences + ' sentences.', 3);
     else if (m.exclaimShare >= 0.05) add('exclaim', 'Punctuation', 'Exclamation marks are fine, about one sentence in ' + oneIn(m.exclaimShare) + '.', pct(m.exclaimShare) + ' of sentences end with one.', 6);
     else add('exclaim', 'Punctuation', 'At most one exclamation mark in a piece.', pct(m.exclaimShare) + ' of sentences end with one.', 6);
 
     var dashRate = (m.emDashes / m.words) * 1000;
-    if (m.emDashes === 0) add('dashes', 'Punctuation', 'Don\'t use em dashes. Use a full stop or a comma.', 'None in ' + m.words + ' words.', 2);
+    if (m.emDashes === 0) add('dashes', 'Punctuation', 'Prefer to avoid em dashes unless the task calls for them.', 'None in ' + m.words + ' words.', 2);
     else add('dashes', 'Punctuation', dashRate >= 6 ? 'Dashes are part of how I write. Use them freely.' : 'A dash now and then is fine. Not in every paragraph.', m.emDashes + ' in ' + m.words + ' words.', 7);
 
-    if (m.semicolons === 0) add('semicolons', 'Punctuation', 'No semicolons.', 'None in ' + m.words + ' words.', 5);
+    if (m.semicolons === 0) add('semicolons', 'Punctuation', 'Prefer to avoid semicolons unless the task calls for them.', 'None in ' + m.words + ' words.', 5);
     if ((m.asides / m.words) * 1000 >= 3) add('asides', 'Punctuation', 'Drop in a short aside in brackets now and then.', m.asides + ' bracketed asides.', 8);
 
-    if (m.emoji === 0) add('emoji', 'Punctuation', 'No emoji.', 'None in the samples.', 4);
+    if (m.emoji === 0) add('emoji', 'Punctuation', 'Prefer to avoid emoji unless the task calls for them.', 'None in the samples.', 4);
     else add('emoji', 'Punctuation', 'Emoji are fine in small doses.', m.emoji + ' in ' + m.words + ' words.', 7);
 
     // Shape
     if (m.bullets >= 3) add('lists', 'Shape', 'Short bullet lists are fine where they help.', m.bullets + ' list lines in the samples.', 7);
-    else if (m.words >= 250) add('lists', 'Shape', 'Write in sentences and paragraphs. No bullet lists unless I ask.', m.bullets + ' list lines in ' + m.words + ' words.', 4);
-    if (m.headings === 0 && m.words >= 250) add('headings', 'Shape', 'No headings or bold labels inside a short piece.', 'None in the samples.', 7);
+    else if (m.words >= 250) add('lists', 'Shape', 'Prefer sentences and paragraphs. Avoid bullet lists unless the task calls for them.', m.bullets + ' list lines in ' + m.words + ' words.', 4);
+    if (m.headings === 0 && m.words >= 250) add('headings', 'Shape', 'Prefer to avoid headings and bold labels in a short piece unless the task calls for them.', 'None in the samples.', 7);
 
-    var openText = { question: 'Open with a question.', personal: 'Open with a short line about me or something I saw.', number: 'Open with a number.', statement: 'Open with a plain statement. No warm-up line.' };
+    var openText = { question: 'Open with a question.', personal: 'Open with a relevant personal observation only if I supplied one.', number: 'Open with a verified number when relevant.', statement: 'Open with a plain statement. No warm-up line.' };
     if (m.opening) add('opening', 'Shape', openText[m.opening.kind], m.opening.n + ' of ' + m.opening.of + ' pieces open this way.', 6);
     if (m.ending && m.ending.kind === 'question') add('ending', 'Shape', 'End with a question to the reader.', m.ending.n + ' of ' + m.ending.of + ' pieces end with one.', 7);
     else if (m.ending && m.ending.kind === 'statement') add('ending', 'Shape', 'End on a plain statement. No summary line, no sign-off question.', m.ending.n + ' of ' + m.ending.of + ' pieces end this way.', 8);
 
     // Words
-    if (m.hallmarks.length >= 3) add('hallmarks', 'Words', 'Words I use a lot: ' + m.hallmarks.join(', ') + '. Use them where they fit. Don\'t force them.', 'The most repeated words in the samples, common words left out.', 5);
-    if (m.phrases.length) add('phrases', 'Words', 'Phrases I come back to: ' + m.phrases.map(function (p) { return '"' + p + '"'; }).join(', ') + '.', 'Each appears more than once.', 8);
-    if (m.tellsAbsent.length) add('never', 'Words', 'Never use these. I don\'t: ' + m.tellsAbsent.slice(0, 16).join(', ') + '.',
-      'Common AI filler that appears nowhere in the samples.' + (m.tellsUsed.length ? ' Left off because you do use ' + (m.tellsUsed.length > 1 ? 'them' : 'it') + ': ' + list(m.tellsUsed.slice(0, 6)) + '.' : ''), 2);
+    if (m.hallmarks.length >= 3) add('hallmarks', 'Words', 'Topic words that recur in my samples: ' + m.hallmarks.join(', ') + '. Treat them as suggestions, not requirements.', 'The most repeated words in the samples, common words left out. They may reflect the topic more than the voice.', 5);
+    if (m.phrases.length) add('phrases', 'Words', 'Phrases that recur in my samples: ' + m.phrases.map(function (p) { return '"' + p + '"'; }).join(', ') + '. Treat them as suggestions, not requirements.', 'Each appears more than once.', 8);
+    if (m.tellsAbsent.length) add('never', 'Words', 'Avoid these phrases unless they fit the task: ' + m.tellsAbsent.slice(0, 16).join(', ') + '.',
+      'Not found in these samples; absence does not establish a preference.' + (m.tellsUsed.length ? ' Left off because the samples use ' + (m.tellsUsed.length > 1 ? 'them' : 'it') + ': ' + list(m.tellsUsed.slice(0, 6)) + '.' : ''), 9, false);
 
     // Standing rules (not measured)
-    add('truth', 'Standing rules', 'Never invent facts, figures, quotes or client stories. If a detail is missing, ask me for it.', 'Added by Heist. Not measured from your writing.', 1);
-    add('preamble', 'Standing rules', 'Give me the draft only. No "Here\'s your post" and no closing offer to change it.', 'Added by Heist. Not measured from your writing.', 3);
+    add('truth', 'Standing rules', 'Never invent facts, numbers, quotes, experiences or offers. Ask me for essential missing details before drafting.', 'General writing rule added by Heist. Not measured from your writing.', 0);
+    add('preamble', 'Standing rules', 'When enough information is available, return only the draft.', 'General writing rule added by Heist. Not measured from your writing.', 3);
     return rules;
   }
 
+  var CHECK = 'Check the draft against these preferences before returning it.';
+
   function header(m, opts) {
-    var lines = ['Write in my voice.'];
+    var lines = [];
+    if (opts.sample) lines.push('Fictional sample. These rules come from demo text, not from my writing.');
+    lines.push('Write in my voice.');
     if (opts.role) lines.push('About me: ' + opts.role.replace(/\s+/g, ' ').trim().replace(/\.$/, '') + '.');
     if (opts.audience) lines.push('I write for: ' + opts.audience.replace(/\s+/g, ' ').trim().replace(/\.$/, '') + '.');
-    lines.push('The rules below were measured from ' + m.words.toLocaleString('en-US') + ' words of my own writing. Follow them over your defaults.');
+    lines.push('These suggested rules come from patterns in writing samples and general writing guidance. Use them as preferences, adapting to the task and audience.');
     return lines;
   }
 
@@ -356,22 +360,22 @@
     });
     if (opts.examples !== false && m.examples.length) {
       full.push('## Sentences I wrote');
-      full.push('Match their feel. Don\'t reuse them.');
+      full.push('Match style, not facts. Do not copy these sentences or assume their claims apply.');
       m.examples.forEach(function (e) { full.push('- "' + e.replace(/"/g, "'") + '"'); });
       full.push('');
     }
-    full.push('Before you answer, check the draft against these rules and fix anything that breaks them.');
+    full.push(CHECK);
 
     // Short: most important rules first, inside the character limit.
     var shortHead = head.join(' ');
     var picked = [];
-    var length = shortHead.length + 1;
+    var length = shortHead.length + 1 + CHECK.length + 1;
     active.slice().sort(function (a, b) { return a.priority - b.priority; }).forEach(function (r) {
       var cost = r.rule.length + 3;
       if (length + cost <= limit) { picked.push(r); length += cost; }
     });
     picked.sort(function (a, b) { return rules.indexOf(a) - rules.indexOf(b); });
-    var short = shortHead + '\n' + picked.map(function (r) { return '- ' + r.rule; }).join('\n');
+    var short = shortHead + '\n' + picked.map(function (r) { return '- ' + r.rule; }).join('\n') + '\n' + CHECK;
 
     return { short: short, full: full.join('\n'), shortCount: picked.length, activeCount: active.length };
   }
