@@ -7,7 +7,8 @@
    so numbers and tables read like a reference book, and replaces the boxes
    with a "bridge": a short, specific reason to try Heist.
 
-   Every rule is scoped to body.fg, so a page without that class is untouched.
+   Every rule is scoped to body.fg or uses an fg- class name, so a page without
+   them is untouched.
    Colours come from /css/tokens.css. Applied by scripts/apply-field-guide.js.
    ========================================================================== */
 
@@ -145,7 +146,7 @@ body.fg .hashtag {
   font-weight: 550;
   transition: border-color 0.15s, color 0.15s, background 0.15s;
 }
-body.fg.fg-js .hashtag { cursor: pointer; user-select: all; }
+body.fg.fg-js .hashtag { cursor: pointer; }
 body.fg.fg-js .hashtag:hover { border-color: var(--accent-border); color: var(--accent-text); }
 body.fg .hashtag.is-copied { background: var(--accent-subtle); border-color: var(--accent-border); color: var(--accent-text); }
 .fg-copybar { display: flex; align-items: center; gap: 12px; margin: 0 0 30px; min-height: 34px; }
@@ -221,6 +222,8 @@ body.fg .fg-bridge a.fg-btn:hover { background: #FFFDF9; color: #451111; }
 body.fg .fg-bridge a.fg-link { color: #F3EEE3; font-size: 14.5px; font-weight: 650; text-decoration: underline; text-decoration-color: rgba(243, 238, 227, 0.45); text-underline-offset: 4px; }
 body.fg .fg-bridge a.fg-link:hover { text-decoration-color: #F3EEE3; color: #FFFDF9; }
 
+body.fg .fg-bridge a:focus-visible { outline-color: #F3EEE3; }
+
 /* The small picture: a chat request turning into drafts that wait for review */
 .fg-demo { font-size: 13px; line-height: 1.4; }
 .fg-demo__chat {
@@ -275,7 +278,8 @@ body.fg .fg-close a.fg-btn { background: var(--accent-fill); color: var(--on-acc
 body.fg .fg-close a.fg-btn:hover { background: var(--accent-fill-hover); }
 body.fg .fg-close a.fg-link { color: var(--text-primary); font-size: 14.5px; font-weight: 650; text-decoration: underline; text-decoration-color: var(--border-control); text-underline-offset: 4px; }
 body.fg .fg-close a.fg-link:hover { color: var(--accent-text); text-decoration-color: var(--accent-text); }
-body.fg .fg-close p.fg-small { color: var(--text-muted); max-width: 640px; }
+body.fg .fg-close p.fg-small { color: var(--text-muted); max-width: 660px; }
+body.fg .fg-close p.fg-small a { color: var(--text-secondary); text-underline-offset: 3px; }
 @media (max-width: 760px) {
   .fg-close { padding: 28px 22px 26px; border-radius: 16px; }
   .fg-steps { grid-template-columns: 1fr; }
@@ -323,7 +327,6 @@ body.fg footer { background: var(--surface-inset); margin-top: 40px; }
   body.fg .compare-table th, body.fg .compare-table td { padding: 12px 12px; font-size: 14px; }
   body.fg .compare-table th { font-size: 10.5px; letter-spacing: 0.06em; }
   body.fg .compare-table .j { font-size: 13px; }
-  body.fg .compare-table .h { white-space: normal; }
   body.fg .page-hero { padding: 104px 0 28px; }
   body.fg .page-hero .lede { font-size: 17px; }
   body.fg .article-body { font-size: 16.5px; }

@@ -67,9 +67,13 @@
       }, function () { say('Copy did not work here. Select the tags and copy them by hand.'); });
     });
 
-    list.addEventListener('click', function (e) {
-      var tag = e.target.closest ? e.target.closest('.hashtag') : null;
-      if (!tag) return;
+    Array.prototype.forEach.call(list.querySelectorAll('.hashtag'), function (el) {
+      el.setAttribute('role', 'button');
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('aria-label', 'Copy ' + el.textContent.trim());
+    });
+
+    function copyOne(tag) {
       var text = tag.textContent.trim();
       copyText(text).then(function () {
         tag.classList.add('is-copied');
@@ -77,6 +81,18 @@
         say('Copied ' + text);
         track('hashtags_copied', { set_index: index + 1, tag_count: 1, copy_type: 'single' });
       }, function () {});
+    }
+
+    list.addEventListener('click', function (e) {
+      var tag = e.target.closest ? e.target.closest('.hashtag') : null;
+      if (tag) copyOne(tag);
+    });
+    list.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var tag = e.target.closest ? e.target.closest('.hashtag') : null;
+      if (!tag) return;
+      e.preventDefault();
+      copyOne(tag);
     });
   });
 

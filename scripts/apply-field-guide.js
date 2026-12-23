@@ -56,9 +56,9 @@ function esc(s) {
 
 function demo() {
   return [
-    '    <div class="fg-demo" aria-hidden="true">',
-    '      <div class="fg-demo__chat"><span class="fg-demo__who">You, in Claude or ChatGPT</span>Plan next week&rsquo;s posts about my spring workshop. Use my voice.</div>',
-    '      <div class="fg-demo__card">',
+    '    <div class="fg-demo">',
+    '      <div class="fg-demo__chat" aria-hidden="true"><span class="fg-demo__who">You, in Claude or ChatGPT</span>Plan next week&rsquo;s posts about my spring workshop. Use my voice.</div>',
+    '      <div class="fg-demo__card" aria-hidden="true">',
     '        <div class="fg-demo__head"><span>Heist &middot; Review</span><span>3 drafts</span></div>',
     '        <div class="fg-demo__row"><span class="fg-demo__day">Tue</span><span><span class="fg-demo__title">The question every new client asks first</span><br><span class="fg-demo__pill">Waiting for your OK</span></span></div>',
     '        <div class="fg-demo__row"><span class="fg-demo__day">Thu</span><span><span class="fg-demo__title">What the workshop covers, in plain words</span><br><span class="fg-demo__pill">Waiting for your OK</span></span></div>',
@@ -82,7 +82,7 @@ function bridgeMid(section, signupHref, rel) {
     '        <a href="' + signupHref + '" class="fg-btn" data-fg-cta="signup" data-fg-place="mid">Start free trial &rarr;</a>',
     '        <a href="/agent-inbox" class="fg-link" data-fg-cta="agent-inbox" data-fg-place="mid">See it work in a chat</a>',
     '      </div>',
-    '      <p class="fg-small">7 days free. No credit card required.</p>',
+    '      <p class="fg-small">7 days free. No credit card required. You post approved social drafts yourself.</p>',
     '    </div>',
     demo(),
     '  </aside>',
@@ -100,13 +100,13 @@ function bridgeEnd(signupHref) {
     '  <ol class="fg-steps">',
     '    <li><span class="fg-steps__n">01</span><span class="fg-steps__t">Save your voice once</span><span class="fg-steps__d">Tell Heist about your business, your audience and how you write.</span></li>',
     '    <li><span class="fg-steps__n">02</span><span class="fg-steps__t">Ask in the chat you use</span><span class="fg-steps__d">Connect Heist to Claude or ChatGPT and ask for a week of posts or an article.</span></li>',
-    '    <li><span class="fg-steps__n">03</span><span class="fg-steps__t">Approve what is good</span><span class="fg-steps__d">Drafts wait for your review. Publish articles to a blog Heist hosts for you, your own domain or WordPress.</span></li>',
+    '    <li><span class="fg-steps__n">03</span><span class="fg-steps__t">Approve what is good</span><span class="fg-steps__d">Drafts wait for your review. Publish articles to a blog Heist hosts for you, your own domain or a WordPress site you connect.</span></li>',
     '  </ol>',
     '  <div class="fg-actions">',
     '    <a href="' + signupHref + '" class="fg-btn" data-fg-cta="signup" data-fg-place="end">Start free trial &rarr;</a>',
     '    <a href="/tools/write-like-me.html" class="fg-link" data-fg-cta="write-like-me" data-fg-place="end">Or start smaller: free writing instructions for your AI</a>',
     '  </div>',
-    '  <p class="fg-small">7 days free. No credit card required. The AI chat connection is part of the trial. Heist does not post to Instagram, Facebook or TikTok for new accounts today, so for those you copy the approved draft across yourself.</p>',
+    '  <p class="fg-small">7 days free. No credit card required. The AI chat connection is part of the trial; <a href="/pricing">pricing</a> shows which plans include it afterwards. Tested with Claude, including its free plan, and with ChatGPT Plus. Heist does not post to Instagram, Facebook, TikTok, LinkedIn or YouTube for new accounts today, so you copy approved social drafts across yourself.</p>',
     '</section>',
     '<!-- /fg:bridge-end -->'
   ].join('\n');
@@ -118,18 +118,54 @@ function strip(html) {
 
 /* Three key figures for the hero, read from the first table on the page
    ("Benchmarks at a glance": metric, value, note). */
-function statStrip(html) {
+/* Which rows to show where the first three are not the headline figures, or
+   where a figure needs its unit said in the label. row = index in the first
+   table; value, label and note replace the table's text when given. */
+const STATS_FOR = {
+  'benchmarks/linkedin-post-length.html': [
+    { row: 0, value: '1,301-2,500', label: 'Characters: the sweet spot for most posts' },
+    { row: 3, value: '2.67%', label: 'Engagement rate at 2,001-2,500 characters' },
+    { row: 5, value: '~210', label: 'Characters shown before "see more" on desktop', note: 'About 140 on mobile' }
+  ],
+  'benchmarks/blog-post-length.html': [
+    { row: 0, value: '1,333', label: 'Words in the average published blog post' },
+    { row: 1, value: '1,447', label: 'Words in the average top-10 Google result' },
+    { row: 3, value: '1,500-2,500', label: 'Words: the sweet spot (our guidance)' }
+  ],
+  'benchmarks/twitter-engagement.html': [{ row: 0 }, { row: 1 }, { row: 3 }],
+  'benchmarks/tiktok-views.html': [
+    { row: 0, label: 'Average views per post, 1K-5K followers' },
+    { row: 1, label: 'Average views per post, 5K-10K followers' },
+    { row: 2, label: 'Average views per post, 10K-50K followers' }
+  ],
+  'benchmarks/instagram-follower-growth.html': [
+    { row: 0, label: 'Follower growth in 2025, 1-5K accounts' },
+    { row: 1, label: 'Follower growth in 2025, 5-10K accounts' },
+    { row: 2, label: 'Follower growth in 2025, 10-50K accounts' }
+  ]
+};
+
+function statStrip(html, rel) {
   const table = html.match(/<div class="compare-table">[\s\S]*?<\/table>/);
   if (!table) return '';
-  const rows = [];
+  const all = [];
   const re = /<tr><td class="feature">([\s\S]*?)<\/td><td class="h">([\s\S]*?)<\/td><td class="j">([\s\S]*?)<\/td><\/tr>/g;
   let m;
-  while ((m = re.exec(table[0])) && rows.length < 3) {
-    const value = strip(m[2]);
-    if (value.length > 14) continue;
-    rows.push({ label: strip(m[1]), value: value, note: strip(m[3]) });
+  while ((m = re.exec(table[0]))) all.push({ label: strip(m[1]), value: strip(m[2]), note: strip(m[3]) });
+  let rows;
+  if (STATS_FOR[rel]) {
+    rows = STATS_FOR[rel].map(function (o) {
+      const base = all[o.row];
+      if (!base) return null;
+      return { value: o.value || base.value, label: o.label || base.label, note: o.note || base.note };
+    }).filter(Boolean);
+  } else {
+    // Default: the first three rows, only for a Metric / Value / Notes table with short values.
+    const heads = (table[0].match(/<th>[\s\S]*?<\/th>/g) || []).map(strip).join('|').toLowerCase();
+    if (heads !== 'metric|value|notes') return '';
+    rows = all.slice(0, 3);
   }
-  if (rows.length < 3) return '';
+  if (rows.length < 3 || rows.some(function (r) { return r.value.length > 12; })) return '';
   const cells = rows.map(function (r) {
     return '      <div class="fg-stat"><div class="fg-stat__num">' + esc(r.value) + '</div><div class="fg-stat__label">' + esc(r.label) + '</div><div class="fg-stat__note">' + esc(r.note) + '</div></div>';
   });
@@ -166,9 +202,12 @@ function convert(rel, html) {
   // Breadcrumb: the section link pointed at a sibling page instead of the index
   out = out.replace(/(<div class="breadcrumb"><a href="\/">Home<\/a> &rsaquo; <a href=")\/(benchmarks|hashtags)\/[a-z0-9-]+\.html(">)/, '$1/$2/$3');
 
+  out = out.replace(/("name":"(?:Hashtags|Benchmarks)","item":"https:\/\/heistbrain\.com\/(?:hashtags|benchmarks)\/)[a-z0-9-]+\.html"/, '$1"');
+  if (rel === 'benchmarks/twitter-engagement.html') out = out.replace('&rsaquo; Average XEngagement Rate (2026)</div>', '&rsaquo; Average X Engagement Rate (2026)</div>');
+
   // Key figures (benchmark pages with a three-column first table)
   if (section === 'benchmarks' && !/index\.html$/.test(rel)) {
-    const stats = statStrip(out);
+    const stats = statStrip(out, rel);
     if (stats) {
       const replaced = replaceBlock(out, 'stats', stats);
       if (replaced) out = replaced;
@@ -206,9 +245,18 @@ function main() {
     fs.readdirSync(path.join(ROOT, dir)).filter(function (f) { return f.endsWith('.html'); }).sort().forEach(function (f) { pages.push(dir + '/' + f); });
   });
 
+  if (previewAt >= 0 && !args[previewAt + 1]) { console.error('--preview needs a folder'); process.exit(1); }
+  const today = new Date().toISOString().slice(0, 10);
+  release.forEach(function (rel) {
+    if (!pages.includes(rel)) { console.error('unknown page for --release: ' + rel); process.exit(1); }
+    if (FROZEN[rel] && FROZEN[rel] > today) console.warn('WARNING: ' + rel + ' is frozen until ' + FROZEN[rel] + ' and today is ' + today + '. Releasing it early changes a page that is part of a running test.');
+  });
+
   let changed = 0, skipped = 0, failed = 0;
   pages.forEach(function (rel) {
-    const frozen = FROZEN[rel] && !release.includes(rel);
+    // A page that was released once (it already carries the Field Guide class) stays released.
+    const released = release.includes(rel) || fs.readFileSync(path.join(ROOT, rel), 'utf8').includes('<body data-theme="light" class="fg">');
+    const frozen = FROZEN[rel] && !released;
     if (previewDir ? !frozen : frozen) {
       if (!previewDir) { console.log('frozen until ' + FROZEN[rel] + ': ' + rel); skipped++; }
       return;
