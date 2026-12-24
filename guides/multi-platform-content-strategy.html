@@ -154,6 +154,10 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:60px
 </style>
 <link rel="stylesheet" href="/css/tokens.css">
 <link rel="stylesheet" href="/css/case-file.css">
+<!-- nl-head:start (written by scripts/newsletter-block.js) -->
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/newsletter.css">
+<!-- nl-head:end -->
 <script>window.__HEIST_PIXEL_SITE_KEY="inrn9tchl5db";window.__HEIST_PIXEL_ENDPOINT="https://app.heistbrain.com/api/track/pageview";</script>
 <script async src="https://app.heistbrain.com/pixel.js"></script>
 </head>
@@ -372,6 +376,27 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:60px
   <a href="https://app.heistbrain.com/?utm_source=landing&amp;utm_medium=cta&amp;utm_content=guides-multi-platform-content-strategy-body#signup" class="btn-primary">Start Free Trial &rarr;</a>
 </div>
 
+<!-- nl-block:start (written by scripts/newsletter-block.js) -->
+<section class="nl-block" data-theme="light" aria-label="Newsletter sign-up">
+  <p class="nl-label">Heist newsletter</p>
+  <p class="nl-promise">One short email every Tuesday with one thing to try in Claude or ChatGPT to help your drafts sound more like you.</p>
+  <form class="nl-form" method="post" action="https://app.kit.com/forms/10376154/subscriptions">
+    <label class="nl-field-label" for="nl-email">Email address</label>
+    <div class="nl-row">
+      <input class="nl-input" type="email" id="nl-email" name="email_address" required autocomplete="email" inputmode="email" placeholder="you@example.com">
+      <button class="nl-button" type="submit">Send me the next issue</button>
+    </div>
+    <div class="nl-hp" aria-hidden="true">
+      <label for="nl-website">Leave this field empty</label>
+      <input type="text" id="nl-website" name="website" tabindex="-1" autocomplete="off">
+    </div>
+    <label class="nl-consent" for="nl-consent"><input class="nl-check" type="checkbox" id="nl-consent" name="consent" value="yes" required><span>I want to get this newsletter by email. I can unsubscribe at any time.</span></label>
+  </form>
+  <p class="nl-fine">You&rsquo;ll get a confirmation email first. Only people who sign up here get the newsletter, and every issue has a one-click unsubscribe.</p>
+  <p class="nl-more"><a href="/newsletter">See what the first issues cover</a></p>
+</section>
+<!-- nl-block:end -->
+
 
 <div class="related-section">
   <h3>Related reading</h3>
@@ -400,7 +425,7 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:60px
     <div class="footer-col"><h4>Compare</h4><a href="/vs/jasper.html">vs Jasper</a><a href="/vs/buffer.html">vs Buffer</a><a href="/vs/chatgpt.html">vs ChatGPT</a><a href="/vs/" class="see-all-link">See all &rarr;</a></div>
     <div class="footer-col"><h4>Resources</h4><a href="/guides/">Guides</a><a href="/glossary/">Glossary</a><a href="/benchmarks/">Benchmarks</a><a href="/templates/">Templates</a></div>
     <div class="footer-col"><h4>For</h4><a href="/for/freelancers.html">Freelancers</a><a href="/for/agencies.html">Agencies</a><a href="/for/coaches.html">Coaches</a><a href="/for/saas.html">SaaS</a></div>
-    <div class="footer-col"><h4>Company</h4><a href="/about">About</a><a href="/blog">Blog</a><a href="mailto:support@heistbrain.com">Contact</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="/about">About</a><a href="/blog">Blog</a><a href="/newsletter">Newsletter</a><a href="mailto:support@heistbrain.com">Contact</a></div>
     <div class="footer-col"><h4>Legal</h4><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
   </div>
   <div class="footer-bottom"><span>&copy; 2026 HeistBrain. All rights reserved.</span><span>Steal your time back.</span></div>
