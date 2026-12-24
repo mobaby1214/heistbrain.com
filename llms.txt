@@ -9,11 +9,11 @@ Last reviewed: 2026-12-23. The AI connection, publishing and trial lines were ch
 - How the AI works: Heist does not charge a separate AI-generation fee. The trial includes 25 free drafts that need no AI connection. Beyond those, you connect your AI chat (Claude or ChatGPT, over MCP) or add your own AI API key. Your AI provider's plan, limits and any usage charges apply.
 - Connecting your AI chat (MCP connector): included on Pro, Founder, Agency and the 7-day trial. Claude's custom connector works on any Claude plan, including Free. In ChatGPT Plus, add Heist under Plugins > Add > Add custom MCP server; this was tested on 2026-12-22 (it connected, read a saved brand profile and created a draft). Other ChatGPT plans have not been tested. Every plan includes the connector, Starter ($19/mo) included. After the 25 lifetime free drafts, AI writing inside the Heist web app needs your own AI API key.
 - Review first: drafts land in Heist for you to review and approve. Nothing posts without your approval unless you turn on Autopilot yourself.
-- Publishing today: reviewed articles publish to a Heist-hosted blog, to your own domain connected to that blog (one DNS record, HTTPS included), or to a WordPress site you connect (self-hosted or WordPress.com). Direct publishing to Facebook, Instagram and TikTok is not currently available to new accounts. X needs your own paid X API access. You can still prepare drafts for social channels and post them yourself. Publishing requires a verified email address.
+- Publishing today: reviewed articles publish to a Heist-hosted blog, to your own domain connected to that blog (one DNS record, HTTPS included), or to a WordPress site you connect (self-hosted or WordPress.com). You can also schedule and publish Pins to your Pinterest boards. Direct publishing to Facebook, Instagram and TikTok is not currently available to new accounts. X needs your own paid X API access. You can still prepare drafts for social channels and post them yourself. Publishing requires a verified email address.
 - Pricing (monthly): Starter $19, Pro $49, Founder $99, Agency $199. Billed yearly: $192, $492, $984 and $1,908 a year (about two months free).
 - Limits: Starter 1 brand and 100 posts a month; Pro 1 brand and 500 posts a month; Founder 5 brands, 3 team seats, unlimited posts; Agency 25 brands, 10 team seats, unlimited posts. Founder and Agency include content approvals and roles.
 - Free trial: 7 days of Pro, no credit card. When it ends the account locks until you choose a plan; your data is kept and you can still sign in to download it or delete the account.
-- Not available to new accounts yet: direct publishing to Facebook, Instagram, TikTok, Pinterest and Reddit.
+- Not available to new accounts yet: direct publishing to Facebook, Instagram, TikTok and Reddit.
 - Contact: support@heistbrain.com
 
 ## Primary pages
@@ -25,5 +25,12 @@ Last reviewed: 2026-12-23. The AI connection, publishing and trial lines were ch
 - [Solutions](https://heistbrain.com/for/): consultants, coaches, freelancers, small agencies and more
 - [Comparisons](https://heistbrain.com/vs/): Heist compared with other tools
 - [Free tools](https://heistbrain.com/tools/) and [templates](https://heistbrain.com/templates/): no-signup planning tools and content calendar templates
+- [Write Like Me](https://heistbrain.com/tools/write-like-me.html): free browser tool that turns your own writing samples into instructions for ChatGPT, Claude or Gemini. No AI call, text stays in the browser.
+- [Free AI Writing Skills](https://heistbrain.com/tools/write-like-me-skills.html): three free, MIT-licensed skills for Claude and ChatGPT. They build a voice card from your writing, edit a draft in your voice, and check claims against your notes. No Heist account needed.
+- [Heist vs Claude on its own](https://heistbrain.com/vs/claude.html): when Claude's Projects, Skills and connectors are enough, and what Heist adds. Vendor facts checked 2026-12-23.
+- [Jasper vs ChatGPT vs Claude](https://heistbrain.com/vs/jasper-vs-chatgpt-vs-claude.html): prices and brand voice features for a solo consultant, read on each vendor's own pages on 2026-12-23.
+- [Make Claude or ChatGPT write in your voice](https://heistbrain.com/guides/make-claude-or-chatgpt-write-in-your-voice.html): setup steps with current menu names; works with no Heist account.
+- [Jasper alternatives for coaches and consultants](https://heistbrain.com/vs/jasper-alternatives-for-consultants.html): six tools with prices for one person, read on each vendor's own pages on 2026-12-23.
+- [Brand voice AI tools for consultants](https://heistbrain.com/guides/brand-voice-ai-tools-for-consultants.html): five options, price for one person and where each stores your voice, read on vendor pages on 2026-12-23.
 - [Guides](https://heistbrain.com/guides/) and [blog](https://heistbrain.com/blog): content planning guides and product notes
 - [About](https://heistbrain.com/about)

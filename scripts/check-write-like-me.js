@@ -68,7 +68,7 @@ check('short version stays inside the character limit and keeps the truth rule',
   const rules = W.buildRules(m);
   const out = W.compose(rules, m, { role: 'A'.repeat(120), audience: 'B'.repeat(120) });
   assert.ok(out.short.length <= 1500, 'short is ' + out.short.length);
-  assert.match(out.short, /Never invent facts/);
+  assert.match(out.short, /Never invent numbers/);
   assert.match(out.short, /Check the draft against these preferences before returning it\.$/);
   assert.match(out.full, /Check the draft against these preferences before returning it\.$/);
   assert.ok(out.full.length > out.short.length);

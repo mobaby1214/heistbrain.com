@@ -99,6 +99,10 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border)}
 </style>
 <link rel="stylesheet" href="/css/tokens.css">
 <link rel="stylesheet" href="/css/case-file.css">
+<!-- nl-head:start (written by scripts/newsletter-block.js) -->
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/newsletter.css">
+<!-- nl-head:end -->
 <script>window.__HEIST_PIXEL_SITE_KEY="inrn9tchl5db";window.__HEIST_PIXEL_ENDPOINT="https://app.heistbrain.com/api/track/pageview";</script>
 <script async src="https://app.heistbrain.com/pixel.js"></script>
 </head>
@@ -140,13 +144,13 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border)}
 
     <h2>Step Two: Publish (or Schedule)</h2>
 
-    <p>You review, edit if you want, and either publish immediately or drop the post onto the calendar. The Blueprint handles scheduling across every connected platform. Once a post goes live, Heist tags it with the metadata it needs to track later: which Brain layer informed it most, which voice settings were active, which audience persona it was targeting, what time it went out.</p>
+    <p>You review, edit if you want, and either publish immediately or drop the post onto the calendar. The Blueprint keeps the plan on one calendar. Heist can publish articles to your blog and schedule Pins to your Pinterest boards. For other networks, paste each reviewed post into that platform's own scheduler for now. Once a post goes live, Heist tags it with the metadata it needs to track later: which Brain layer informed it most, which voice settings were active, which audience persona it was targeting, what time it went out.</p>
 
     <p>That tagging is invisible to you. But it's the spine of the loop. Without it, "what worked" is a vague feeling. With it, "what worked" is a query.</p>
 
     <h2>Step Three: Track</h2>
 
-    <p>Every six hours, Heist pulls fresh engagement data from every connected platform. Likes. Comments. Shares. Saves. Click-throughs. Reach. The Score tab is where you see this aggregated, but the Brain is reading it too — and not in the abstract. It maps each metric back to the specific post, the specific time, the specific platform, the specific Brain layer that influenced the draft.</p>
+    <p>Every six hours, Heist checks the channels you have connected for the engagement numbers they report. Likes. Comments. Shares. Saves. Click-throughs. Reach. The Score tab is where you see this aggregated, but the Brain is reading it too — and not in the abstract. It maps each metric back to the specific post, the specific time, the specific platform, the specific Brain layer that influenced the draft.</p>
 
     <p>You don't have to do anything. You don't have to manually tag winners. You don't have to copy URLs into a spreadsheet. The loop runs whether you log in or not.</p>
 
@@ -197,6 +201,27 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border)}
     <a href="https://app.heistbrain.com/?utm_source=blog&amp;utm_medium=cta&amp;utm_content=blog-closed-loop-body#signup" class="btn-primary">Start Free Trial &rarr;</a>
   </div>
 
+<!-- nl-block:start (written by scripts/newsletter-block.js) -->
+<section class="nl-block" data-theme="light" aria-label="Newsletter sign-up">
+  <p class="nl-label">Heist newsletter</p>
+  <p class="nl-promise">One short email every Tuesday with one thing to try in Claude or ChatGPT to help your drafts sound more like you.</p>
+  <form class="nl-form" method="post" action="https://app.kit.com/forms/10376154/subscriptions">
+    <label class="nl-field-label" for="nl-email">Email address</label>
+    <div class="nl-row">
+      <input class="nl-input" type="email" id="nl-email" name="email_address" required autocomplete="email" inputmode="email" placeholder="you@example.com">
+      <button class="nl-button" type="submit">Send me the next issue</button>
+    </div>
+    <div class="nl-hp" aria-hidden="true">
+      <label for="nl-website">Leave this field empty</label>
+      <input type="text" id="nl-website" name="website" tabindex="-1" autocomplete="off">
+    </div>
+    <label class="nl-consent" for="nl-consent"><input class="nl-check" type="checkbox" id="nl-consent" name="consent" value="yes" required><span>I want to get this newsletter by email. I can unsubscribe at any time.</span></label>
+  </form>
+  <p class="nl-fine">You&rsquo;ll get a confirmation email first. Only people who sign up here get the newsletter, and every issue has a one-click unsubscribe.</p>
+  <p class="nl-more"><a href="/newsletter">See what the first issues cover</a></p>
+</section>
+<!-- nl-block:end -->
+
   <div style="margin-top:40px;">
     <a href="/blog" class="blog-back">&larr; Back to Blog</a>
   </div>
@@ -206,7 +231,7 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border)}
   <div class="footer-inner">
     <div class="footer-brand"><a href="/" class="nav-logo"><img class="nav-logo__mark" src="/img/heist-mark.webp" alt="" />Heist<span>.</span></a><div class="footer-tagline">The brains behind the operation.</div></div>
     <div class="footer-col"><h4>Product</h4><a href="/how-it-works#features">Features</a><a href="/pricing">Pricing</a><a href="/changelog">Changelog</a></div>
-    <div class="footer-col"><h4>Company</h4><a href="/about">About</a><a href="/blog">Blog</a><a href="mailto:support@heistbrain.com">Contact</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="/about">About</a><a href="/blog">Blog</a><a href="/newsletter">Newsletter</a><a href="mailto:support@heistbrain.com">Contact</a></div>
     <div class="footer-col"><h4>Legal</h4><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
   </div>
   <div class="footer-social" style="max-width:1200px;margin:32px auto 0;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:center;gap:20px;align-items:center;flex-wrap:wrap;">

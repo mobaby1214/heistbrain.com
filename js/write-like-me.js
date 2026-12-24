@@ -257,7 +257,7 @@
 
     // Rhythm
     var rhythm = 'Average about ' + avg + ' words a sentence.';
-    if (m.shortShare >= 0.3) rhythm += ' Mix in short ones of 8 words or fewer.';
+    if (m.shortShare >= 0.3) rhythm += ' About ' + Math.round(m.shortShare * 10) + ' in 10 are 8 words or fewer. Let the rest run longer, and don\'t string several very short sentences together.';
     if (m.longShare >= 0.2) rhythm += ' Let some run past 25 words.';
     else if (m.longShare <= 0.05) rhythm += ' Almost never go past 25 words.';
     add('rhythm', 'Rhythm', rhythm,
@@ -320,14 +320,14 @@
     else if (m.ending && m.ending.kind === 'statement') add('ending', 'Shape', 'End on a plain statement. No summary line, no sign-off question.', m.ending.n + ' of ' + m.ending.of + ' pieces end this way.', 8);
 
     // Words
-    if (m.hallmarks.length >= 3) add('hallmarks', 'Words', 'Topic words that recur in my samples: ' + m.hallmarks.join(', ') + '. Treat them as suggestions, not requirements.', 'The most repeated words in the samples, common words left out. They may reflect the topic more than the voice.', 5);
+    if (m.hallmarks.length >= 3) add('hallmarks', 'Words', 'Topic words that recur in my samples: ' + m.hallmarks.join(', ') + '. Treat them as suggestions, not requirements.', 'The most repeated words in the samples, common words left out. They may reflect the topic more than the voice.', 9);
     if (m.phrases.length) add('phrases', 'Words', 'Phrases that recur in my samples: ' + m.phrases.map(function (p) { return '"' + p + '"'; }).join(', ') + '. Treat them as suggestions, not requirements.', 'Each appears more than once.', 8);
     if (m.tellsAbsent.length) add('never', 'Words', 'Avoid these phrases unless they fit the task: ' + m.tellsAbsent.slice(0, 16).join(', ') + '.',
       'Not found in these samples; absence does not establish a preference.' + (m.tellsUsed.length ? ' Left off because the samples use ' + (m.tellsUsed.length > 1 ? 'them' : 'it') + ': ' + list(m.tellsUsed.slice(0, 6)) + '.' : ''), 9, false);
 
     // Standing rules (not measured)
-    add('truth', 'Standing rules', 'Never invent facts, numbers, quotes, experiences or offers. Ask me for essential missing details before drafting.', 'General writing rule added by Heist. Not measured from your writing.', 0);
-    add('preamble', 'Standing rules', 'When enough information is available, return only the draft.', 'General writing rule added by Heist. Not measured from your writing.', 3);
+    add('truth', 'Standing rules', 'Use only the facts I give you. Never invent numbers, quotes, experiences, reactions, results or offers. If an essential detail is missing, ask me before drafting.', 'General writing rule added by Heist. Not measured from your writing.', 0);
+    add('preamble', 'Standing rules', 'Once you have what you need, return only the draft, at the length I asked for.', 'General writing rule added by Heist. Not measured from your writing.', 3);
     return rules;
   }
 

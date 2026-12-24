@@ -44,7 +44,7 @@
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://heistbrain.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://heistbrain.com/blog"},{"@type":"ListItem","position":3,"name":"The Feedback Loop","item":"https://heistbrain.com/blog/the-feedback-loop.html"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What engagement data does Heist track?","acceptedAnswer":{"@type":"Answer","text":"Heist pulls likes, comments, shares, saves, impressions, and reach from the platforms you've connected. It also tracks which posts drove profile visits and follows, plus the relative performance of different hooks, lengths, and formats."}},{"@type":"Question","name":"How long until the Brain starts producing better output?","acceptedAnswer":{"@type":"Answer","text":"The Brain starts adjusting from the moment it has engagement data, but meaningful improvement typically shows up after 3 to 4 weeks of publishing. That's when the pattern recognition has enough signal to separate real trends from noise."}},{"@type":"Question","name":"Is my engagement data shared or used to train other brands?","acceptedAnswer":{"@type":"Answer","text":"No. Your engagement data lives in your Brain only. It's never used to train other users' Brains or a shared base model. Each Brain is siloed to the account that owns it."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What engagement data does Heist track?","acceptedAnswer":{"@type":"Answer","text":"Where a channel you've connected reports them, Heist pulls likes, comments, shares, saves, impressions and reach. It also compares how different hooks, lengths and formats performed."}},{"@type":"Question","name":"How long until the Brain starts producing better output?","acceptedAnswer":{"@type":"Answer","text":"The Brain starts adjusting from the moment it has engagement data, but meaningful improvement typically shows up after 3 to 4 weeks of publishing. That's when the pattern recognition has enough signal to separate real trends from noise."}},{"@type":"Question","name":"Is my engagement data shared or used to train other brands?","acceptedAnswer":{"@type":"Answer","text":"No. Your engagement data lives in your Brain only. It's never used to train other users' Brains or a shared base model. Each Brain is siloed to the account that owns it."}}]}
 </script>
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
@@ -130,6 +130,10 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border)}
 </style>
 <link rel="stylesheet" href="/css/tokens.css">
 <link rel="stylesheet" href="/css/case-file.css">
+<!-- nl-head:start (written by scripts/newsletter-block.js) -->
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/newsletter.css">
+<!-- nl-head:end -->
 <script>window.__HEIST_PIXEL_SITE_KEY="inrn9tchl5db";window.__HEIST_PIXEL_ENDPOINT="https://app.heistbrain.com/api/track/pageview";</script>
 <script async src="https://app.heistbrain.com/pixel.js"></script>
 </head>
@@ -149,7 +153,7 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border)}
         <a href="/tools/brand-voice-analyzer.html">Brand Voice Analyzer</a>
         <a href="/tools/best-time-to-post.html">Best Time to Post</a>
         <a href="/tools/hashtag-generator.html">Hashtag Generator</a>
-        <a href="/tools/" class="see-all">See all 15 tools &rarr;</a>
+        <a href="/tools/" class="see-all">See all 16 tools &rarr;</a>
       </div>
     </div>
     <div class="nav-dropdown">
@@ -201,7 +205,7 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border)}
 
     <h2>What the Brain sees</h2>
 
-    <p>When you connect a platform (LinkedIn, X, Instagram, whatever), the Brain pulls engagement data on everything you've published through Heist. Likes, comments, shares, saves, impressions, reach, profile visits, follows — the standard set, but weighted differently than platform analytics weight them.</p>
+    <p>When you connect a channel, the Brain pulls the engagement data that channel reports on what you've published through Heist. Not every network can be connected by new accounts yet; the pricing page lists the ones available today. Likes, comments, shares, saves, impressions, reach, profile visits, follows — the standard set, but weighted differently than platform analytics weight them.</p>
 
     <p>The signal the Brain cares most about isn't likes. Likes are cheap. The signals that matter are <em>saves</em> (intent), <em>replies</em> (conversation), <em>shares</em> (distribution), and <em>profile visits from a post</em> (conversion). Those are the behaviors that indicate a post actually moved someone. The Brain weights them accordingly when it ranks your content.</p>
 
@@ -274,7 +278,7 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border)}
     <h3>Frequently asked questions</h3>
     <details class="faq-item-blog">
       <summary>What engagement data does Heist track?</summary>
-      <p>Heist pulls likes, comments, shares, saves, impressions, and reach from the platforms you've connected. It also tracks which posts drove profile visits and follows, plus the relative performance of different hooks, lengths, and formats. The weighting is tuned so intent signals (saves, replies, shares) count more than low-effort signals (likes).</p>
+      <p>Where a channel you've connected reports them, Heist pulls likes, comments, shares, saves, impressions and reach. It also compares how different hooks, lengths and formats performed. The weighting is tuned so intent signals (saves, replies, shares) count more than low-effort signals (likes).</p>
     </details>
     <details class="faq-item-blog">
       <summary>How long until the Brain starts producing better output?</summary>
@@ -292,6 +296,27 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border)}
     <a href="https://app.heistbrain.com" class="btn-primary">Try Heist Free for 7 Days</a>
   </div>
 
+<!-- nl-block:start (written by scripts/newsletter-block.js) -->
+<section class="nl-block" data-theme="light" aria-label="Newsletter sign-up">
+  <p class="nl-label">Heist newsletter</p>
+  <p class="nl-promise">One short email every Tuesday with one thing to try in Claude or ChatGPT to help your drafts sound more like you.</p>
+  <form class="nl-form" method="post" action="https://app.kit.com/forms/10376154/subscriptions">
+    <label class="nl-field-label" for="nl-email">Email address</label>
+    <div class="nl-row">
+      <input class="nl-input" type="email" id="nl-email" name="email_address" required autocomplete="email" inputmode="email" placeholder="you@example.com">
+      <button class="nl-button" type="submit">Send me the next issue</button>
+    </div>
+    <div class="nl-hp" aria-hidden="true">
+      <label for="nl-website">Leave this field empty</label>
+      <input type="text" id="nl-website" name="website" tabindex="-1" autocomplete="off">
+    </div>
+    <label class="nl-consent" for="nl-consent"><input class="nl-check" type="checkbox" id="nl-consent" name="consent" value="yes" required><span>I want to get this newsletter by email. I can unsubscribe at any time.</span></label>
+  </form>
+  <p class="nl-fine">You&rsquo;ll get a confirmation email first. Only people who sign up here get the newsletter, and every issue has a one-click unsubscribe.</p>
+  <p class="nl-more"><a href="/newsletter">See what the first issues cover</a></p>
+</section>
+<!-- nl-block:end -->
+
   <div style="margin-top:40px;">
     <a href="/blog" class="blog-back">&larr; Back to Blog</a>
   </div>
@@ -301,9 +326,9 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border)}
   <div class="footer-inner">
     <div class="footer-brand"><a href="/" class="nav-logo"><img class="nav-logo__mark" src="/img/heist-mark.webp" alt="" />Heist<span>.</span></a><div class="footer-tagline">The brains behind the operation.</div></div>
     <div class="footer-col"><h4>Product</h4><a href="/how-it-works#features">Features</a><a href="/pricing">Pricing</a><a href="/changelog">Changelog</a></div>
-    <div class="footer-col"><h4>Free Tools</h4><a href="/tools/hooks.html">Hook Generator</a><a href="/tools/character-counter.html">Character Counter</a><a href="/tools/brand-voice-analyzer.html">Brand Voice</a><a href="/tools/best-time-to-post.html">Best Time to Post</a><a href="/tools/" class="see-all-link">See all 15 &rarr;</a></div>
+    <div class="footer-col"><h4>Free Tools</h4><a href="/tools/hooks.html">Hook Generator</a><a href="/tools/character-counter.html">Character Counter</a><a href="/tools/brand-voice-analyzer.html">Brand Voice</a><a href="/tools/best-time-to-post.html">Best Time to Post</a><a href="/tools/" class="see-all-link">See all 16 &rarr;</a></div>
     <div class="footer-col"><h4>Compare</h4><a href="/vs/jasper.html">vs Jasper</a><a href="/vs/buffer.html">vs Buffer</a><a href="/vs/hootsuite.html">vs Hootsuite</a></div>
-    <div class="footer-col"><h4>Company</h4><a href="/about">About</a><a href="/blog">Blog</a><a href="mailto:support@heistbrain.com">Contact</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="/about">About</a><a href="/blog">Blog</a><a href="/newsletter">Newsletter</a><a href="mailto:support@heistbrain.com">Contact</a></div>
     <div class="footer-col"><h4>Legal</h4><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
   </div>
   <div class="footer-social" style="max-width:1200px;margin:32px auto 0;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:center;gap:20px;align-items:center;flex-wrap:wrap;">

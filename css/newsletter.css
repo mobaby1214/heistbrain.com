@@ -1,0 +1,180 @@
+/* ==========================================================================
+   NEWSLETTER SIGN-UP: css/newsletter.css
+   --------------------------------------------------------------------------
+   One sign-up block, used on /newsletter, /blog, and at the end of blog
+   articles and guides. Linked only on the pages that carry the block, after
+   tokens.css and case-file.css.
+
+   The block is a data-theme="light" island: on the Night Job pages it reads
+   as a sheet of paper on the desk, on the parchment /newsletter page it is
+   the raised sheet. Every colour comes from /css/tokens.css.
+
+   The markup is written by scripts/newsletter-block.js (one source for the
+   form, so the field names and the consent wording are the same everywhere).
+   Selectors carry the .nl-block parent so the host page's own paragraph and
+   link rules (.blog-post p, .newsletter-section p, ...) do not leak in.
+   ========================================================================== */
+
+.nl-block {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 760px;
+  margin: 48px auto 0;
+  padding: 32px 32px 28px;
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-raised);
+  font-family: var(--font-sans);
+  text-align: left;
+}
+
+.nl-block .nl-label {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.nl-block .nl-promise {
+  margin: 0 0 24px;
+  max-width: 34em;
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.45;
+  letter-spacing: -0.012em;
+  color: var(--text-primary);
+  text-wrap: pretty;
+}
+
+.nl-block .nl-form { margin: 0; }
+
+.nl-block .nl-field-label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.nl-block .nl-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.nl-block .nl-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: var(--control-height-lg);
+  padding: 0 14px;
+  background: var(--surface-overlay);
+  color: var(--text-primary);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: var(--line-height-control);
+  transition: var(--transition-control);
+}
+.nl-block .nl-input::placeholder { color: var(--text-muted); opacity: 1; }
+.nl-block .nl-input:hover { border-color: var(--border-control-hover); }
+
+.nl-block .nl-button {
+  flex: 0 0 auto;
+  height: var(--control-height-lg);
+  padding: 0 22px;
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  border: 0;
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-button);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: var(--line-height-control);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: var(--transition-control);
+}
+.nl-block .nl-button:hover { background: var(--accent-fill-hover); }
+.nl-block .nl-button:active { background: var(--accent-fill-pressed); }
+
+.nl-block .nl-input:focus-visible,
+.nl-block .nl-button:focus-visible,
+.nl-block .nl-check:focus-visible,
+.nl-block .nl-more a:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 3px;
+}
+
+.nl-block .nl-consent {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 16px 0 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.nl-block .nl-check {
+  flex: 0 0 auto;
+  width: var(--choice-size);
+  height: var(--choice-size);
+  margin: 1.5px 0 0;
+  accent-color: var(--accent-fill);
+  cursor: pointer;
+}
+
+.nl-block .nl-fine {
+  margin: 20px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--border-subtle);
+  max-width: none;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.nl-block .nl-more {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+.nl-block .nl-more a {
+  color: var(--text-link);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.nl-block .nl-more a:hover { color: var(--accent-fill-hover); }
+
+/* Honeypot: off screen and out of the accessibility tree (its wrapper carries
+   aria-hidden, the field tabindex="-1"). Not display:none, which some
+   form-filling bots skip. */
+.nl-block .nl-hp {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .nl-block { margin-top: 40px; padding: 24px 20px 22px; }
+  .nl-block .nl-promise { font-size: 17px; margin-bottom: 20px; }
+  .nl-block .nl-row { flex-direction: column; }
+  .nl-block .nl-button { width: 100%; white-space: normal; }
+}
