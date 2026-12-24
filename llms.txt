@@ -26,6 +26,7 @@ Last reviewed: 2026-12-23. The AI connection, publishing and trial lines were ch
 - [Solutions](https://heistbrain.com/for/): consultants, coaches, freelancers, small agencies and more
 - [Comparisons](https://heistbrain.com/vs/): Heist compared with other tools
 - [Free tools](https://heistbrain.com/tools/) and [templates](https://heistbrain.com/templates/): no-signup planning tools and content calendar templates
+- [Is it just me?](https://heistbrain.com/is-it-just-me): free checker that shows how unusual a number of visits with few or no sales is, plus a December 24, 2026 study of 114,173 public WordPress and Firefox add-on listings compared by age.
 - [Write Like Me](https://heistbrain.com/tools/write-like-me.html): free browser tool that turns your own writing samples into instructions for ChatGPT, Claude or Gemini. No AI call, text stays in the browser.
 - [Free AI Writing Skills](https://heistbrain.com/tools/write-like-me-skills.html): three free, MIT-licensed skills for Claude and ChatGPT. They build a voice card from your writing, edit a draft in your voice, and check claims against your notes. No Heist account needed.
 - [Heist vs Claude on its own](https://heistbrain.com/vs/claude.html): when Claude's Projects, Skills and connectors are enough, and what Heist adds. Vendor facts checked 2026-12-23.
