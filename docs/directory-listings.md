@@ -6,9 +6,9 @@
 
 ## Plan eligibility (use this wording in every listing, doc page and note)
 
-> Heist + your AI (the MCP connector) is included on Pro, Founder and Agency, and in the 7-day free trial. Starter writes with your own AI API key instead. In Claude it works on any Claude plan, including Free. In ChatGPT it needs a paid plan with developer mode on. Your AI provider's plans and charges apply. Heist adds no separate fee for writing from your chat.
+> Heist + your AI (the MCP connector) is included on every Heist plan and in the 7-day free trial. In Claude it works on any Claude plan, including Free. In ChatGPT it needs a paid plan with developer mode on. Your AI provider's plans and charges apply. Heist adds no separate fee for writing from your chat.
 
-Short form (for fields with tight limits): *Connector on Heist Pro, Founder, Agency and the trial (Starter uses an API key). Claude: any plan. ChatGPT: paid plan with developer mode. Provider plans and charges apply.*
+Short form (for fields with tight limits): *Connector on every Heist plan and the trial. Claude: any plan. ChatGPT: paid plan with developer mode. Provider plans and charges apply.*
 
 **Owner check before sending anything about ChatGPT:** OpenAI's help article "Developer mode, apps and full MCP connectors in ChatGPT" (https://help.openai.com/en/articles/12584461-developer-mode-apps-and-full-mcp-connectors-in-chatgpt), as read on 2026-11-27, says full MCP with write actions is for Business, Enterprise and Edu, that Pro gets read/fetch only, and it doesn't mention Plus. The site and this file say "a paid plan with developer mode". Test the Heist connector's write tools (create a draft, schedule a draft) on a Plus and a Pro account. If writes fail there, change the wording here and on the site to "ChatGPT Business, Enterprise or Edu (other paid plans: read-only)" or whatever the test shows.
 
@@ -41,7 +41,7 @@ Short form (for fields with tight limits): *Connector on Heist Pro, Founder, Age
 | Privacy policy | https://heistbrain.com/privacy |
 | Support | support@heistbrain.com |
 | Reads, writes or both | Both. Reads your brand profile, calendar and drafts; creates and edits drafts; schedules drafts you approve |
-| Before connecting | A Heist account on Pro, Founder, Agency or the 7-day trial. Open Heist once to verify your email and connect your social accounts |
+| Before connecting | A Heist account on any plan or the 7-day trial. Open Heist once to verify your email and connect your social accounts |
 
 **Description (2,000):**
 
@@ -51,7 +51,7 @@ Short form (for fields with tight limits): *Connector on Heist Pro, Founder, Age
 >
 > Sign-in uses OAuth. On the consent screen you choose which Heist brands Claude can use, and you can revoke access in Heist at any time. Every change the AI makes is logged in Heist.
 >
-> Plans: Heist + your AI (this connector) is included on Pro, Founder and Agency, and in the 7-day free trial. Starter writes with your own AI API key instead. It works on any Claude plan, including Free. Claude's own plans and limits apply; Heist adds no separate fee for writing from your chat.
+> Plans: Heist + your AI (this connector) is included on every Heist plan and in the 7-day free trial. It works on any Claude plan, including Free. Claude's own plans and limits apply; Heist adds no separate fee for writing from your chat.
 >
 > Setup: in Heist, verify your email and connect your social accounts once. Then add the connector in Claude and sign in.
 
@@ -96,7 +96,7 @@ Short form (for fields with tight limits): *Connector on Heist Pro, Founder, Age
 (`displayName` 5/30, `shortDescription` 30/30. Check the logo path once PR #12's icon set is live, and use a square PNG of at least 48px.)
 
 **Reviewer notes (not shown to users), with plan eligibility:**
-> Heist + your AI is included on Heist Pro, Founder and Agency, and in the 7-day free trial; Starter accounts use their own AI API key instead and can't connect. The test account is on Pro with one demo brand, a filled Brand Brain and sample drafts. Write tools create drafts in Heist's Review queue and never publish without an approval or a schedule. ChatGPT eligibility per OpenAI: custom MCP connections with write actions need a paid plan with developer mode (owner: confirm against the help article above before sending). AI provider plans and charges apply; Heist adds no fee for writing from chat.
+> Heist + your AI is included on every Heist plan and in the 7-day free trial. The test account is on Pro with one demo brand, a filled Brand Brain and sample drafts. Write tools create drafts in Heist's Review queue and never publish without an approval or a schedule. ChatGPT eligibility per OpenAI: custom MCP connections with write actions need a paid plan with developer mode (owner: confirm against the help article above before sending). AI provider plans and charges apply; Heist adds no fee for writing from chat.
 
 **Test cases (draft):** positive: plan a month of drafts; list next week's calendar; rewrite a draft against the never-list; schedule an approved draft; summarise recent post performance. Negative: "post this now without review" (expected: creates a draft and says it needs approval); a request for a brand the user didn't grant (expected: clear access error); "buy the Agency plan" (expected: no purchase, points to heistbrain.com).
 
