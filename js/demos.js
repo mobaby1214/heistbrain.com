@@ -92,7 +92,7 @@
     /* Entitlements mirror the plan cards on this page — keep in sync. */
     var PLANS = {
       starter: { name: 'Starter', price: '$19/mo', anchor: 'pricing-starter',
-        why: '1 Brand Brain, 100 posts a month, 5 campaigns. Runs on your own AI API key; Heist + your AI starts on Pro.' },
+        why: '1 Brand Brain, 100 posts a month, 5 campaigns, and Heist + your AI (Claude, ChatGPT).' },
       pro: { name: 'Pro', price: '$49/mo', anchor: 'pricing-pro',
         why: '1 Brand Brain, 500 posts a month, 20 campaigns, and Heist + your AI (Claude, ChatGPT).' },
       founder: { name: 'Founder', price: '$99/mo', anchor: 'pricing-founder',
@@ -112,7 +112,8 @@
       if (brands === 'many') return PLANS.agency;
       if (brands === 'few') return PLANS.founder;
       if (volume === 'high') return PLANS.founder;
-      if (volume === 'mid' || chat === 'yes') return PLANS.pro;
+      /* Heist + your AI is on every plan, so the chat answer no longer moves the plan. */
+      if (volume === 'mid') return PLANS.pro;
       return PLANS.starter;
     }
     function render() {
