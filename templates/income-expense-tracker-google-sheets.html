@@ -234,7 +234,7 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:60px
 <div class="container">
 <article class="article-body">
 <p>This is a free, complete build. You start with a blank Google Sheet and finish with one page that shows money in, money out, where it went and who still owes you, for the whole year. Every formula is here to copy. There's no Heist signup, and you don't need to buy anything.</p>
-<figure><img src="/img/income-expense-tracker-dashboard.webp" width="1262" height="440" alt="The finished free income and expense tracker in Google Sheets: year totals across the top, a month-by-month table on the left and spending by category on the right"><figcaption>The finished sheet you'll build. Larkspur Studio, its clients and all amounts are made up.</figcaption></figure>
+<figure><img src="/img/income-expense-tracker-dashboard.webp" width="1551" height="506" alt="The finished free income and expense tracker in Google Sheets: year totals across the top, a month-by-month table on the left and spending by category on the right"><figcaption>The finished sheet you'll build. Larkspur Studio, its clients and all amounts are made up.</figcaption></figure>
 <p><strong>What you need:</strong> a computer and a free Google account. Some steps say "drag down." That means pull the small dot in the corner of the cell over the cells below it.</p>
 <p>These formulas use United States spreadsheet locale settings. Check File &gt; Settings &gt; Locale before building.</p>
 
@@ -305,9 +305,9 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:60px
 <div class="formula"><p class="formula-where" id="f16">Dashboard C4</p><p class="formula-why">Net cash for the year.</p><pre tabindex="0" aria-labelledby="f16"><code>=A4-B4</code></pre><button type="button" class="copy-formula" aria-label="Copy formula for Dashboard C4">Copy</button></div>
 <div class="formula"><p class="formula-where" id="f17">Dashboard D4</p><p class="formula-why">Everything clients still owe you, from any year.</p><pre tabindex="0" aria-labelledby="f17"><code>=SUM(Invoices!F:F)</code></pre><button type="button" class="copy-formula" aria-label="Copy formula for Dashboard D4">Copy</button></div>
 <div class="formula"><p class="formula-where" id="f18">Dashboard E4</p><p class="formula-why">Only what&#x27;s past its due date.</p><pre tabindex="0" aria-labelledby="f18"><code>=SUMIFS(Invoices!F:F,Invoices!C:C,"&lt;"&amp;Setup!B2)</code></pre><button type="button" class="copy-formula" aria-label="Copy formula for Dashboard E4">Copy</button></div>
-<div class="formula"><p class="formula-where" id="f19">Dashboard F4</p><p class="formula-why">Compares total spending with the sum of your categories.</p><pre tabindex="0" aria-labelledby="f19"><code>=IF(ABS(B4-SUM(G8:G40))&lt;0.01,"All good","Check categories")</code></pre><button type="button" class="copy-formula" aria-label="Copy formula for Dashboard F4">Copy</button></div>
+<div class="formula"><p class="formula-where" id="f19">Dashboard F4</p><p class="formula-why">Compares total spending with the sum of your categories.</p><pre tabindex="0" aria-labelledby="f19"><code>=IF(ABS(B4-SUM(G8:G40))&lt;0.01,"Categories match","Check categories")</code></pre><button type="button" class="copy-formula" aria-label="Copy formula for Dashboard F4">Copy</button></div>
 <p>Format B8:D20, G8:G40 and A4:E4 as currency.</p>
-<p>If it says "Check categories," review your category assignments and formulas. "All good" does not prove every entry is right.</p>
+<p>If it says "Check categories," review your category assignments and formulas. "Categories match" does not prove every entry is right.</p>
 <p>Renaming a category on Setup doesn't change your old rows. If you rename one, update the old rows too.</p>
 
 <h2 id="chart">7. Add a chart</h2>
