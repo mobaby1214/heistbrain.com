@@ -101,5 +101,23 @@ footer{padding:40px 48px;border-top:1px solid var(--border);text-align:center;fo
 </ul>
 </div>
 <footer><div style="display:flex;justify-content:center;gap:24px;margin-bottom:12px;font-size:13px"><a href="/" style="color:var(--text2);text-decoration:none">Home</a><a href="/about" style="color:var(--text2);text-decoration:none">About</a><a href="/blog" style="color:var(--text2);text-decoration:none">Blog</a><a href="/terms" style="color:var(--text2);text-decoration:none">Terms</a><a href="/privacy" style="color:var(--text2);text-decoration:none">Privacy</a><a href="/security" style="color:var(--text2);text-decoration:none">Security</a><a href="/refunds" style="color:var(--text2);text-decoration:none">Refunds</a></div>© 2026 HeistBrain · a product of Keystone Trading Enterprises LLC, Seattle, WA. All rights reserved.</footer>
+<script>
+// Heist conversion tracking: app CTA clicks (same event as the other pages)
+(function(){
+  document.addEventListener('click', function(e) {
+    if (typeof window.gtag !== 'function') return;
+    var link = e.target.closest ? e.target.closest('a') : null;
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    if (href.indexOf('app.heistbrain.com') === -1) return;
+    window.gtag('event', 'sign_up_started', {
+      cta_text: (link.textContent || '').trim().slice(0, 60),
+      cta_location: link.classList.contains('cta') ? 'hero' : 'other',
+      page_path: window.location.pathname,
+      destination: href.indexOf('#signup') !== -1 ? 'signup' : 'app_root'
+    });
+  }, true);
+})();
+</script>
 </body>
 </html>
