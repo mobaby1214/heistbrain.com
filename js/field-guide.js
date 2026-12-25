@@ -42,12 +42,12 @@
     var box = document.createElement('p');
     box.className = 'fg-next';
     var text = document.createElement('span');
-    text.textContent = 'Need the caption too? Write your first post in Heist before you connect anything. Includes 25 free drafts in total, subject to daily availability of the shared AI model. ';
+    text.textContent = 'Need the caption too? Write your first post in Heist without connecting an AI chat. Includes 25 free drafts in total, subject to daily availability of the shared AI model. ';
     var link = document.createElement('a');
     link.href = 'https://app.heistbrain.com/?utm_source=landing&utm_medium=cta&utm_content=hashtags-' + m[1] + '-copied#signup';
     link.setAttribute('data-fg-cta', 'signup');
     link.setAttribute('data-fg-place', 'copied');
-    link.textContent = 'Start the 7-day trial';
+    link.textContent = 'Start the 7-day trial.';
     var small = document.createElement('span');
     small.className = 'fg-next__small';
     small.textContent = ' No credit card required.';
