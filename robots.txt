@@ -11,6 +11,7 @@ Disallow: /.git/
 Disallow: /docs/
 Disallow: /DEPLOY-GUIDE.md
 Disallow: /LANDING-AUDIT.md
+Disallow: /downloads/four-week-content-plan.pdf
 Allow: /
 
 # AI crawlers, named explicitly so the policy is visible. They get the same
@@ -39,6 +40,7 @@ Disallow: /.git/
 Disallow: /docs/
 Disallow: /DEPLOY-GUIDE.md
 Disallow: /LANDING-AUDIT.md
+Disallow: /downloads/four-week-content-plan.pdf
 Allow: /
 
 Sitemap: https://heistbrain.com/sitemap.xml
