@@ -31,6 +31,33 @@
     });
   }
 
+  // After the first copy on a hashtag page, offer the next step once: a first
+  // post. Hashtag pages only, so the benchmark pages keep their own tests.
+  var nextShown = false;
+  function offerNextStep(bar) {
+    if (nextShown) return;
+    var m = /^\/hashtags\/([a-z0-9-]+?)(?:\.html)?$/.exec(window.location.pathname);
+    if (!m) return;
+    nextShown = true;
+    var box = document.createElement('p');
+    box.className = 'fg-next';
+    var text = document.createElement('span');
+    text.textContent = 'Need the caption too? Write your first post in Heist without connecting an AI chat. Includes 25 free drafts in total, subject to daily availability of the shared AI model. ';
+    var link = document.createElement('a');
+    link.href = 'https://app.heistbrain.com/?utm_source=landing&utm_medium=cta&utm_content=hashtags-' + m[1] + '-copied#signup';
+    link.setAttribute('data-fg-cta', 'signup');
+    link.setAttribute('data-fg-place', 'copied');
+    link.textContent = 'Start the 7-day trial.';
+    var small = document.createElement('span');
+    small.className = 'fg-next__small';
+    small.textContent = ' No credit card required.';
+    box.appendChild(text);
+    box.appendChild(link);
+    box.appendChild(small);
+    bar.parentNode.insertBefore(box, bar.nextSibling);
+    track('copy_next_shown', {});
+  }
+
   // Hashtag sets: one button per set, and a tap on a single tag copies it.
   var lists = document.querySelectorAll('.hashtag-list');
   Array.prototype.forEach.call(lists, function (list, index) {
@@ -64,6 +91,7 @@
       copyText(tags.join(' ')).then(function () {
         say('Copied. Paste them under your caption.');
         track('hashtags_copied', { set_index: index + 1, tag_count: tags.length, copy_type: 'set' });
+        offerNextStep(bar);
       }, function () { say('Copy did not work here. Select the tags and copy them by hand.'); });
     });
 
@@ -80,6 +108,7 @@
         setTimeout(function () { tag.classList.remove('is-copied'); }, 1200);
         say('Copied ' + text);
         track('hashtags_copied', { set_index: index + 1, tag_count: 1, copy_type: 'single' });
+        offerNextStep(bar);
       }, function () {});
     }
 

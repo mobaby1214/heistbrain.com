@@ -54,6 +54,11 @@ async function page(browser, opts) {
   const ctx = await browser.newContext(opts);
   // Block third-party noise (GA) so console checks are about our code.
   await ctx.route(/googletagmanager|google-analytics/, (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: '' }));
+  // Heist's own visit counter answers with Cross-Origin-Resource-Policy: same-site. That is
+  // fine on heistbrain.com, but this local copy is another site, so the browser would block
+  // it and log an error. Stub these two addresses only; any other error still fails.
+  await ctx.route('https://app.heistbrain.com/pixel.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: '' }));
+  await ctx.route('https://app.heistbrain.com/api/track/**', (r) => r.fulfill({ status: 204, body: '' }));
   const p = await ctx.newPage();
   const errors = [];
   p.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
@@ -85,8 +90,8 @@ async function overflow(p) {
     const o = await overflow(p);
     log(o.sw <= o.iw, `w${w} no horizontal scroll (scrollWidth ${o.sw} / ${o.iw}) ${o.wide.length ? 'wide: ' + o.wide.join(',') : ''}`);
     const cta = await p.evaluate(() => { const a = document.querySelector('.cf-hero [data-cta="hero"]'); const r = a.getBoundingClientRect(); return { href: a.getAttribute('href'), text: a.textContent.trim(), bottom: r.bottom }; });
-    log(cta.href === 'https://app.heistbrain.com/?utm_source=landing&utm_medium=cta&utm_content=hero#signup', `w${w} hero CTA href intact`);
-    log(cta.text === 'Create my first month', `w${w} hero CTA label "${cta.text}"`);
+    log(cta.href === 'https://app.heistbrain.com/?utm_source=landing&utm_medium=cta&utm_content=hero-first-draft#signup', `w${w} hero CTA href intact`);
+    log(cta.text === 'Create my first draft', `w${w} hero CTA label "${cta.text}"`);
     if (w >= 1024) log(cta.bottom <= h, `w${w} hero CTA above the fold (bottom ${Math.round(cta.bottom)} / ${h})`);
     // Every card: open, screenshot, check fit, close.
     for (const name of ['brief', 'voice', 'month', 'rules', 'time']) {

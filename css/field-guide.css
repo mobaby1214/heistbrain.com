@@ -165,6 +165,9 @@ body.fg .hashtag.is-copied { background: var(--accent-subtle); border-color: var
 }
 .fg-copy:hover { background: var(--surface-hover); border-color: var(--border-control-hover); }
 .fg-copy-note { font-size: 13px; color: var(--text-muted); }
+.fg-next { margin: -14px 0 30px; padding: 12px 14px; font-size: 14px; line-height: 1.55; border: 1px solid var(--border-default); border-radius: 10px; background: var(--surface-raised); }
+.fg-next a { font-weight: 600; }
+.fg-next__small { color: var(--text-muted); }
 
 /* -- Bridge: the reason to try Heist -------------------------------------- */
 .fg-bridge {
