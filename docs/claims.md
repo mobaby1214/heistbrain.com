@@ -100,6 +100,8 @@ homepage comparison table and under every /vs/* comparison table.
 
 Not changed: Canva Pro $15/mo (vs/buffer.html) — Canva is not in the ticket's competitor list; flag **OWNER-VERIFY** if desired.
 
+**Re-check January 1, 2027 (/pricing only).** Jasper Pro, Buffer Essentials and Hootsuite Standard opened on the three vendor pages above. The numbers still match. Jasper's $69 is the monthly-billing price ($59 a month billed yearly). Buffer's $5 per channel and Hootsuite's $99 per user are yearly-billing prices, which /pricing did not say; it now does. Hootsuite's own table lists Standard at $149 per user when billed monthly.
+
 ## 4. "46% of Gen Z" statistic
 
 - **Original claim:** "In 2026, 46% of Gen Z uses social media as their primary search engine" / "46% of Gen Z searches social media instead of Google" (index.html stat badge :1552, FAQ :1764, JSON-LD :59).
