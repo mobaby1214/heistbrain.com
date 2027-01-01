@@ -38,7 +38,7 @@
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://heistbrain.com/"}, {"@type": "ListItem", "position": 2, "name": "Free Tools", "item": "https://heistbrain.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "Rebuild a custom GPT", "item": "https://heistbrain.com/tools/rebuild-custom-gpt.html"}]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can this get my original instructions back?", "acceptedAnswer": {"@type": "Answer", "text": "No. It writes new instructions from what you remember and from answers you saved. OpenAI says an account data export may contain some instructions, settings and files for a custom GPT, but recovery isn't guaranteed. Check your export first."}}, {"@type": "Question", "name": "Does what I paste leave my browser?", "acceptedAnswer": {"@type": "Answer", "text": "Not through this page. The text you type or paste is read in your browser and isn't sent to Heist or to an AI model. Site analytics record that the tool was used, the word count, whether you used the example, and copy or download actions. If you paste the result into ChatGPT or Claude, that company's terms apply."}}, {"@type": "Question", "name": "How many saved answers do I need?", "acceptedAnswer": {"@type": "Answer", "text": "At least 120 words and six sentences. Three to five good answers work better than one. If you have none, fill in the job and the rules you remember, and the tool will use those."}}, {"@type": "Question", "name": "What about custom actions and knowledge files?", "acceptedAnswer": {"@type": "Answer", "text": "This page can't rebuild them. Add your reference files to the new project yourself. OpenAI says custom actions don't carry over and need a supported app or integration."}}, {"@type": "Question", "name": "Does this use AI?", "acceptedAnswer": {"@type": "Answer", "text": "No. Fixed rules count patterns in your text. The second version is a prompt you can give to your own assistant, which will use AI."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can this get my original instructions back?", "acceptedAnswer": {"@type": "Answer", "text": "No. It writes new instructions from what you remember and from answers you saved. If you owned the GPT in your personal workspace, your data export may contain available instructions, settings and files. Recovery isn't guaranteed, and an export cannot restore the retired GPT."}}, {"@type": "Question", "name": "Does what I paste leave my browser?", "acceptedAnswer": {"@type": "Answer", "text": "Not through this page. The text you type or paste is read in your browser and isn't sent to Heist or to an AI model. Site analytics record that the tool was used, the word count, whether you used the example, and copy or download actions. If you paste the result into ChatGPT or Claude, that company's terms apply."}}, {"@type": "Question", "name": "How many saved answers do I need?", "acceptedAnswer": {"@type": "Answer", "text": "At least 120 words and six sentences. Three to five good answers work better than one. If you have none, fill in the job and the rules you remember, and the tool will use those."}}, {"@type": "Question", "name": "What about custom actions and knowledge files?", "acceptedAnswer": {"@type": "Answer", "text": "This page can't rebuild them. Add your reference files to the new project yourself. OpenAI says custom actions don't carry over and need a supported app or integration."}}, {"@type": "Question", "name": "Does this use AI?", "acceptedAnswer": {"@type": "Answer", "text": "No. Fixed rules count patterns in your text. The second version is a prompt you can give to your own assistant, which will use AI."}}]}
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-C4JK66ZQ43"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-C4JK66ZQ43');</script>
@@ -202,7 +202,7 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:40px
 /* === Rebuild a custom GPT === */
 .rg-first{max-width:760px;margin:28px auto 0;border-left:3px solid var(--accent-hi);padding:2px 0 2px 18px;color:var(--text2);font-size:15px;line-height:1.6}
 .rg-first strong{color:var(--text)}
-.rg-first a,.wlm-paste a,.faq-item a{color:var(--accent-hi)}
+.rg-first a,.wlm-fine a,.wlm-paste a,.faq-item a{color:var(--accent-hi)}
 .wlm-input .rg-field{margin-bottom:22px}
 .wlm-input label span{font-weight:400;color:var(--text3)}
 .wlm-input textarea.rg-short{min-height:120px}
@@ -273,12 +273,12 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:40px
 <div class="page-hero">
   <div class="wlm-wrap">
     <h1>Lost your custom GPT? <span class="highlight">Rebuild</span> its instructions</h1>
-    <p>Paste a few answers it gave you and add what you remember. Get new instructions for a ChatGPT or Claude project. Free, no sign-up.</p>
+    <p>Paste a few answers it gave you and add what you remember. Build replacement instructions for a ChatGPT or Claude project. This tool cannot retrieve your original instructions or files. Free, no sign-up.</p>
   </div>
 </div>
 
 <div class="wlm-wrap">
-  <p class="rg-first"><strong>Look for the originals first.</strong> OpenAI retired custom GPTs for most accounts on December 11, 2026. Your account data export may still hold some of the instructions and files, though <a href="https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq" rel="noopener">OpenAI says recovery isn't guaranteed</a>. Check your own notes and email too. If nothing turns up, rebuild below.</p>
+  <p class="rg-first"><strong>Look for the originals first.</strong> OpenAI retired custom GPTs for most accounts on December 11, 2026. If you created the GPT in your personal workspace, check your account data export for available instructions and files. <a href="https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq" rel="noopener">Recovery isn't guaranteed</a>. For a GPT you used but didn't create, ask its creator. For managed workspaces, ask your administrator. Check your own notes and email too. If nothing turns up, rebuild below.</p>
 
   <form class="wlm-input" id="rg-form" novalidate>
     <div class="rg-field">
@@ -364,15 +364,15 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:40px
   <section class="wlm-next" aria-labelledby="rg-next-title">
     <div class="upsell">
       <h2 id="rg-next-title">Did your GPT write your articles or posts?</h2>
-      <p>You don't need Heist to use these instructions. If you lost a writing GPT, Heist gives your voice, audience and offer a home outside any one assistant. You can connect Claude or ChatGPT to it, and review each draft in Heist before you choose to publish.</p>
+      <p>You don't need Heist to use these instructions. If you lost a writing GPT, Heist gives your voice, audience and offer a home outside any one assistant. On eligible accounts, connect Claude or ChatGPT, ask your assistant to save drafts in Heist, and review and edit them before choosing to publish.</p>
       <a href="https://app.heistbrain.com/?utm_source=tools&amp;utm_medium=upsell&amp;utm_campaign=gpt_rebuild&amp;utm_content=rebuild-custom-gpt#signup" class="btn-primary">Start free trial</a>
-      <p class="wlm-fine">7-day trial, no card. After the trial, eligible AI-chat connections are included on every plan, from Starter ($19/month) up. AI plan and permissions affect available actions. Copy your rules into Heist yourself.</p>
+      <p class="wlm-fine">7-day trial, no card. See <a href="/pricing">current Heist pricing</a> for connection eligibility. Your AI plan and permissions affect available actions, and separate AI-provider charges may apply. Copy your rules into Heist yourself.</p>
     </div>
     <ul class="wlm-compare" aria-label="A project compared with Heist">
       <li><span>A project</span><span>Heist</span></li>
       <li><span>Good for any kind of task</span><span>For articles and social posts</span></li>
       <li><span>Lives in one assistant</span><span>Connects to Claude and ChatGPT</span></li>
-      <li><span>Copy drafts out by hand</span><span>Ask eligible connected AI to save drafts</span></li>
+      <li><span>Draft handling depends on connected tools</span><span>Ask eligible connected AI to save drafts in Heist</span></li>
     </ul>
   </section>
 </div>
@@ -380,7 +380,7 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:40px
 <section class="explain-section">
   <h2>What this can and can't rebuild</h2>
   <p>Saved answers show the format, length and tone your GPT used. The tool counts those patterns and writes each one as an instruction. Your memory supplies the job and the rules.</p>
-  <p>Saved answers can't show everything. A rule such as "never quote a price" may leave no trace in them. That is what the second version is for: it asks ChatGPT or Claude to study the answers, mark what is a guess, and ask you up to five questions before it writes anything.</p>
+  <p>Saved answers can't show everything. A rule such as "never quote a price" may leave no trace in them. That is what the second version is for: it asks ChatGPT or Claude to study the answers, mark what is uncertain, and ask you up to five questions before it writes anything.</p>
   <p>Test the new project with a request you gave the old GPT. Compare the two answers, then change one rule at a time. Results will differ, because the model behind the answers may have changed too.</p>
   <h2>If it was your own voice you taught it</h2>
   <p>Use your own writing instead of its answers. <a href="/tools/write-like-me.html">Write Like Me</a> does the same kind of count on pieces you wrote yourself.</p>
@@ -390,7 +390,7 @@ footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:40px
   <h2>Questions</h2>
   <details class="faq-item">
     <summary>Can this get my original instructions back?</summary>
-    <p>No. It writes new instructions from what you remember and from answers you saved. OpenAI says an account data export may contain some instructions, settings and files for a custom GPT, but recovery isn't guaranteed. Check your export first.</p>
+    <p>No. It writes new instructions from what you remember and from answers you saved. If you owned the GPT in your personal workspace, your data export may contain available instructions, settings and files. Recovery isn't guaranteed, and an export cannot restore the retired GPT.</p>
   </details>
   <details class="faq-item">
     <summary>Does what I paste leave my browser?</summary>
