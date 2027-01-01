@@ -877,6 +877,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://heistbrain.com/tools/rebuild-custom-gpt.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://heistbrain.com/tools/write-like-me-skills.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>

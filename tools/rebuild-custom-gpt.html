@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* heist_test opt-out: ?heist_test=1 marks this browser as our own test traffic (GA off); ?heist_test=0 clears it */try{var hq=location.search;if(/[?&]heist_test=1\b/.test(hq))localStorage.setItem('heist_test','1');if(/[?&]heist_test=0\b/.test(hq))localStorage.removeItem('heist_test');if(localStorage.getItem('heist_test')==='1')window['ga-disable-G-C4JK66ZQ43']=true;}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lost Your Custom GPT? Rebuild Its Instructions | Heist</title>
+<meta name="description" content="Turn saved answers from your old custom GPT into new instructions for a ChatGPT or Claude project. Free, no sign-up, works in your browser.">
+<meta name="author" content="Heist">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#F3EEE3">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Lost your custom GPT? Rebuild its instructions">
+<meta property="og:description" content="Turn saved answers into new instructions for a ChatGPT or Claude project. Free, no sign-up.">
+<meta property="og:url" content="https://heistbrain.com/tools/rebuild-custom-gpt.html">
+<meta property="og:site_name" content="Heist">
+<meta property="og:image" content="https://heistbrain.com/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@heistbrain">
+<meta name="twitter:title" content="Lost your custom GPT? Rebuild its instructions">
+<meta name="twitter:description" content="Turn saved answers into new instructions for a ChatGPT or Claude project. Free, no sign-up.">
+<meta name="twitter:image" content="https://heistbrain.com/og-image.png?v=2">
+<link rel="canonical" href="https://heistbrain.com/tools/rebuild-custom-gpt.html">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Rebuild a custom GPT", "url": "https://heistbrain.com/tools/rebuild-custom-gpt.html", "description": "Turn saved answers from your old custom GPT into new instructions for a ChatGPT or Claude project. Free, no sign-up, works in your browser.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "creator": {"@type": "Organization", "name": "Heist"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://heistbrain.com/"}, {"@type": "ListItem", "position": 2, "name": "Free Tools", "item": "https://heistbrain.com/tools/"}, {"@type": "ListItem", "position": 3, "name": "Rebuild a custom GPT", "item": "https://heistbrain.com/tools/rebuild-custom-gpt.html"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can this get my original instructions back?", "acceptedAnswer": {"@type": "Answer", "text": "No. It writes new instructions from what you remember and from answers you saved. OpenAI says an account data export may contain some instructions, settings and files for a custom GPT, but recovery isn't guaranteed. Check your export first."}}, {"@type": "Question", "name": "Does what I paste leave my browser?", "acceptedAnswer": {"@type": "Answer", "text": "Not through this page. The text you type or paste is read in your browser and isn't sent to Heist or to an AI model. Site analytics record that the tool was used, the word count, whether you used the example, and copy or download actions. If you paste the result into ChatGPT or Claude, that company's terms apply."}}, {"@type": "Question", "name": "How many saved answers do I need?", "acceptedAnswer": {"@type": "Answer", "text": "At least 120 words and six sentences. Three to five good answers work better than one. If you have none, fill in the job and the rules you remember, and the tool will use those."}}, {"@type": "Question", "name": "What about custom actions and knowledge files?", "acceptedAnswer": {"@type": "Answer", "text": "This page can't rebuild them. Add your reference files to the new project yourself. OpenAI says custom actions don't carry over and need a supported app or integration."}}, {"@type": "Question", "name": "Does this use AI?", "acceptedAnswer": {"@type": "Answer", "text": "No. Fixed rules count patterns in your text. The second version is a prompt you can give to your own assistant, which will use AI."}}]}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C4JK66ZQ43"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-C4JK66ZQ43');</script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{/* Palette, type and chrome: Case File tokens via /css/tokens.css + /css/case-file.css (legacy names aliased there). */}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:var(--fb);background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 48px;height:72px;display:flex;align-items:center;justify-content:space-between;background:var(--surface-header);backdrop-filter:blur(30px) saturate(1.5);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--fd);font-size:30px;color:var(--text);text-decoration:none}.nav-logo span{color:var(--accent)}.nav-logo{display:inline-flex;align-items:center}.nav-logo__mark{height:1.4em;width:auto;display:block;flex-shrink:0;margin-right:8px}
+.nav-links{display:flex;gap:32px;align-items:center}.nav-links a{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500;transition:color 0.3s}.nav-links a:hover{color:var(--text)}
+.nav-cta{background:#7A1F1F!important;color:var(--text)!important;border:none!important;padding:10px 24px;border-radius:10px;font-weight:600;font-size:13px}
+.nav-login{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}.nav-hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:1px}
+.nav-dropdown{position:relative}
+.nav-dropdown-trigger{display:flex!important;align-items:center;gap:6px;cursor:pointer}
+.nav-caret-tools{width:12px;height:12px;flex-shrink:0;opacity:0.7;transition:transform 0.2s}
+.nav-dropdown:hover .nav-caret-tools{transform:rotate(180deg)}
+.nav-dropdown-menu{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:var(--surface-overlay);backdrop-filter:blur(20px);border:1px solid var(--border2);border-radius:12px;padding:6px;min-width:240px;opacity:0;visibility:hidden;transition:opacity 0.2s,visibility 0.2s;margin-top:10px;z-index:200;box-shadow:0 8px 32px rgba(0,0,0,0.4)}
+.nav-dropdown:hover .nav-dropdown-menu{opacity:1;visibility:visible}
+.nav-dropdown-menu a{display:block!important;padding:10px 14px!important;font-size:14px!important;color:var(--text2)!important;border-radius:8px;white-space:nowrap;font-weight:500}
+.nav-dropdown-menu a:hover{color:var(--text)!important;background:color-mix(in srgb, var(--accent) 12%, transparent)}
+.nav-dropdown-menu a.see-all{border-top:1px solid var(--border);margin-top:4px;padding-top:12px!important;color:var(--accent-hi)!important;font-weight:600}
+@media(max-width:768px){nav{padding:0 24px}.nav-hamburger{display:flex}.nav-links{position:fixed;top:0;right:-100%;width:300px;height:100vh;flex-direction:column;background:var(--bg2);padding:100px 32px 32px;border-left:1px solid var(--border2);transition:right 0.4s;gap:20px;z-index:160;overflow-y:auto}.nav-links.open{right:0}.nav-links a{display:block!important;font-size:18px;width:100%;box-sizing:border-box;text-align:left}.nav-links a::after{display:none!important}.nav-dropdown{width:100%}.nav-dropdown-menu{position:static;transform:none;background:transparent;border:none;padding:0;margin:6px 0 0 16px;box-shadow:none;min-width:0;display:none}.nav-dropdown.open .nav-dropdown-menu{display:block}.nav-dropdown-menu a{padding:10px 0!important;font-size:16px!important}.nav-caret-tools{display:none}.nav-dropdown-trigger{font-weight:600}}
+
+.container{max-width:900px;margin:0 auto;padding:0 24px}
+.faq-section{padding:40px 0 80px;max-width:720px;margin:0 auto}
+.faq-section h2{font-family:var(--fd);font-size:clamp(28px,4vw,40px);text-align:center;margin-bottom:32px;font-weight:400}
+.faq-item{border:1px solid var(--border);border-radius:12px;margin-bottom:12px;overflow:hidden;background:var(--surface-hover)}
+.faq-item summary{padding:20px 24px;cursor:pointer;font-weight:600;font-size:16px;color:var(--text);list-style:none;display:flex;justify-content:space-between;align-items:center;user-select:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';font-size:24px;color:var(--accent-hi);transition:transform 0.2s}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item p{padding:0 24px 20px;color:var(--text2);font-size:15px;line-height:1.7}
+
+footer{padding:80px 48px 40px;border-top:1px solid var(--border);margin-top:40px}
+.footer-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr;gap:32px}
+.footer-brand .nav-logo{margin-bottom:12px;display:inline-block}
+.footer-tagline{font-size:14px;color:var(--text3)}
+.footer-col h4{font-family:var(--fm);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--text3);margin-bottom:16px}
+.footer-col a{display:block;padding:4px 0;font-size:13px;color:var(--text2);text-decoration:none}
+.footer-col a:hover{color:var(--text)}
+.footer-col a.see-all-link{color:var(--accent-hi);font-weight:600;margin-top:6px}
+.footer-bottom{max-width:1280px;margin:48px auto 0;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:13px;color:var(--text3)}
+@media(max-width:1024px){.footer-inner{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:768px){footer{padding:60px 24px 40px}.footer-inner{grid-template-columns:1fr 1fr}.footer-bottom{flex-direction:column;gap:12px;text-align:center}}
+/* === Write Like Me (tools/write-like-me.html) === */
+.wlm-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.page-hero{padding:132px 0 8px;text-align:center}
+.page-hero h1{font-family:var(--fd);font-size:clamp(32px,5vw,52px);line-height:1.08;margin-bottom:18px;font-weight:800;letter-spacing:-0.03em;text-wrap:balance}
+.page-hero h1 .highlight{color:var(--accent-hi);font-style:italic}
+.page-hero p{font-size:18px;color:var(--text2);max-width:600px;margin:0 auto;line-height:1.65}
+
+.wlm-input{background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:28px;margin:36px 0 0}
+.wlm-input label{display:block;font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px}
+.wlm-hint{font-size:14px;color:var(--text2);margin-bottom:12px;line-height:1.55}
+.wlm-input textarea,.wlm-input input[type=text]{width:100%;padding:14px 16px;border-radius:6px;border:1px solid var(--border2);background:var(--bg);color:var(--text);font-size:16px;font-family:var(--fb);line-height:1.6}
+.wlm-input textarea{min-height:230px;resize:vertical}
+.wlm-input textarea::placeholder,.wlm-input input::placeholder{color:var(--text3)}
+.wlm-meter{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--text2);margin:10px 0 22px}
+.wlm-meter button{background:none;border:0;padding:10px 0;margin:-10px 0;min-height:44px;color:var(--accent-hi);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.wlm-about{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.wlm-about span{font-weight:400;color:var(--text3)}
+.wlm-go{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.wlm-go .btn-primary{padding:15px 28px;font-size:16px;cursor:pointer;transition:transform .2s,background .2s}
+.wlm-private{font-size:14px;color:var(--text2);max-width:440px;line-height:1.5}
+.wlm-error{margin-top:16px;padding:12px 16px;border-radius:6px;border:1px solid var(--warning-border);background:var(--warning-subtle);color:var(--warning-text);font-size:15px}
+.wlm-error[hidden]{display:none}
+
+/* The voice file: a parchment sheet pulled out over the dark page */
+.wlm-file{margin:44px 0 0;position:relative;scroll-margin-top:92px}
+.wlm-file[hidden]{display:none}
+.wlm-tab{display:inline-block;background:var(--surface-page);color:var(--text-primary);font-weight:800;font-size:15px;letter-spacing:-0.01em;padding:10px 22px 8px;border-radius:8px 8px 0 0;border:1px solid var(--border-strong);border-bottom:0;margin-left:24px;position:relative;top:1px;z-index:1}
+.wlm-sheet{background:var(--surface-page);color:var(--text-primary);border:1px solid var(--border-strong);border-radius:10px;box-shadow:0 18px 44px rgba(0,0,0,.45);padding:32px}
+.js-settle .wlm-file:not([hidden]){animation:wlm-settle .45s var(--ease-enter) both}
+@keyframes wlm-settle{from{opacity:0;transform:translateY(14px) rotate(-.4deg)}to{opacity:1;transform:none}}
+.wlm-summary{font-size:15px;color:var(--text-secondary);margin-bottom:6px}
+.wlm-thin{font-size:14px;color:var(--warning-text);margin-bottom:6px}
+.wlm-sheet h2{font-size:24px;font-weight:800;letter-spacing:-0.025em;line-height:1.2;margin:0 0 4px}
+.wlm-sheet h3{font-size:14px;font-weight:700;color:var(--accent-text);margin:22px 0 2px}
+
+.wlm-rhythm{margin:20px 0 6px}
+.wlm-bars{display:flex;align-items:flex-end;gap:3px;height:96px;padding:0 0 1px;border-bottom:1px solid var(--border-strong)}
+.wlm-bars i{flex:1 1 0;min-width:2px;max-width:36px;background:var(--text-muted);border-radius:2px 2px 0 0}
+.wlm-bars i.s{background:var(--accent)}
+.wlm-bars i.l{background:var(--text-primary)}
+.wlm-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--text-secondary);margin-top:8px}
+.wlm-legend b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--text-muted)}
+.wlm-legend b.s{background:var(--accent)}.wlm-legend b.l{background:var(--text-primary)}
+
+.wlm-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-top:26px;align-items:start}
+.wlm-rules{list-style:none;margin:0;padding:0}
+.wlm-rules li{border-bottom:1px solid var(--border-subtle)}
+.wlm-rules label{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:12px 0;cursor:pointer;align-items:start}
+.wlm-rules input{width:18px;height:18px;margin-top:3px;accent-color:var(--accent)}
+.wlm-rule{display:block;font-size:15px;line-height:1.5;color:var(--text-primary);overflow-wrap:anywhere}
+.wlm-evidence{display:block;font-size:13px;line-height:1.45;color:var(--text-secondary);margin-top:3px}
+.wlm-rules input:not(:checked)+span .wlm-rule{color:var(--text-muted);text-decoration:line-through}
+
+.wlm-out{position:sticky;top:92px;background:var(--surface-raised);border:1px solid var(--border-default);border-radius:8px;padding:20px}
+.wlm-seg{display:flex;gap:6px;background:var(--surface-inset);padding:4px;border-radius:8px}
+.wlm-seg button{flex:1;border:0;background:transparent;color:var(--text-secondary);font:inherit;font-size:14px;font-weight:600;padding:9px 8px;border-radius:6px;cursor:pointer;line-height:1.25}
+.wlm-seg button[aria-pressed=true]{background:var(--accent-fill);color:var(--on-accent)}
+.wlm-fits{font-size:13px;color:var(--text-secondary);margin:12px 0 8px;line-height:1.45}
+.wlm-text{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--fb);font-size:14px;line-height:1.55;color:var(--text-primary);background:var(--surface-page);border:1px solid var(--border-default);border-radius:6px;padding:14px;max-height:440px;overflow:auto;margin:0}
+.wlm-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.wlm-actions .btn-primary{padding:12px 22px;font-size:15px;cursor:pointer;box-shadow:none;transition:transform .2s,background .2s}
+.wlm-actions .wlm-secondary{background:none;border:1px solid var(--border-strong);border-radius:6px;color:var(--text-primary);font:inherit;font-size:15px;font-weight:600;padding:11px 18px;cursor:pointer}
+.wlm-actions .wlm-secondary:hover{background:var(--surface-hover)}
+.wlm-check{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--text-secondary);margin-top:12px;cursor:pointer}
+.wlm-check input{width:16px;height:16px;accent-color:var(--accent)}
+.wlm-status{font-size:14px;color:var(--text-secondary);min-height:20px;margin-top:10px}
+
+.wlm-paste{margin:56px 0 0}
+.wlm-paste h2,.wlm-next h2{font-size:clamp(24px,3.4vw,32px);font-weight:800;letter-spacing:-0.03em;line-height:1.15;margin-bottom:8px;text-wrap:balance}
+.wlm-paste>p{color:var(--text2);max-width:640px;margin-bottom:24px}
+.wlm-where{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.wlm-where section{border-top:2px solid var(--border2);padding-top:16px}
+.wlm-where h3{font-size:18px;font-weight:800;margin-bottom:8px}
+.wlm-where ol{margin:0 0 0 1.2em;color:var(--text2);font-size:15px;line-height:1.6}
+.wlm-where li{margin:4px 0}
+.wlm-checked{font-size:13px;color:var(--text3);margin-top:18px}
+
+.wlm-next{margin:64px 0 0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;border-top:1px solid var(--border);padding-top:48px}
+.wlm-next p{color:var(--text2);font-size:16px;line-height:1.65;margin-bottom:14px;max-width:56ch}
+.wlm-next .upsell{margin:0;padding:0;background:none;border:0;text-align:left}
+.wlm-next .btn-primary{display:inline-block;padding:14px 26px;font-size:16px;text-decoration:none;transition:transform .2s,background .2s}
+.wlm-fine{font-size:13px;color:var(--text3);margin-top:12px;max-width:52ch}
+.wlm-compare{list-style:none;margin:0;padding:0;font-size:15px}
+.wlm-compare li{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--border);color:var(--text2);line-height:1.45}
+.wlm-compare li:first-child{font-weight:700;color:var(--text);border-bottom-color:var(--border2)}
+.wlm-compare li span+span{color:var(--text)}
+
+.explain-section{max-width:720px;margin:64px auto 8px;line-height:1.7;padding:0 24px}
+.explain-section h2{font-size:clamp(22px,3vw,28px);font-weight:800;letter-spacing:-0.025em;line-height:1.2;margin:36px 0 12px}
+.explain-section p{margin:0 0 14px;color:var(--text2)}
+.explain-section ul{margin:12px 0 16px 1.2em;color:var(--text2)}
+.explain-section li{margin:6px 0}
+.explain-section a{color:var(--accent-hi)}
+.faq-section h2{font-weight:800;letter-spacing:-0.03em}
+
+@media(max-width:860px){
+  .wlm-cols{grid-template-columns:1fr;gap:28px}
+  .wlm-out{position:static;order:-1}
+  .wlm-where{grid-template-columns:1fr}
+  .wlm-next{grid-template-columns:1fr;gap:28px}
+}
+@media(max-width:600px){
+  .wlm-wrap{padding:0 16px}
+  .page-hero{padding-top:112px}
+  .page-hero p{font-size:16px}
+  .wlm-input{padding:20px 16px}
+  .wlm-about{grid-template-columns:1fr}
+  .wlm-sheet{padding:22px 16px}
+  .wlm-tab{margin-left:14px}
+  .wlm-bars{height:72px;gap:2px}
+  .wlm-go .btn-primary{width:100%}
+  .wlm-actions .btn-primary,.wlm-actions .wlm-secondary{flex:1 1 auto}
+}
+
+/* === Rebuild a custom GPT === */
+.rg-first{max-width:760px;margin:28px auto 0;border-left:3px solid var(--accent-hi);padding:2px 0 2px 18px;color:var(--text2);font-size:15px;line-height:1.6}
+.rg-first strong{color:var(--text)}
+.rg-first a,.wlm-paste a,.faq-item a{color:var(--accent-hi)}
+.wlm-input .rg-field{margin-bottom:22px}
+.wlm-input label span{font-weight:400;color:var(--text3)}
+.wlm-input textarea.rg-short{min-height:120px}
+.rg-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:860px){.rg-two{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/case-file.css">
+<script>window.__HEIST_PIXEL_SITE_KEY="inrn9tchl5db";window.__HEIST_PIXEL_ENDPOINT="https://app.heistbrain.com/api/track/pageview";</script>
+<script async src="https://app.heistbrain.com/pixel.js"></script>
+</head>
+<body data-theme="dark">
+<a href="#main-content" class="skip-nav">Skip to content</a>
+
+<header role="banner" data-theme="light">
+<nav id="nav">
+  <a href="/" class="nav-logo"><img class="nav-logo__mark" src="/img/heist-mark.webp" alt="" />Heist<span>.</span></a>
+  <div class="nav-links" id="nav-links">
+    <a href="/how-it-works">How It Works</a>
+    <div class="nav-dropdown">
+      <a href="/tools/" class="nav-dropdown-trigger">Tools <svg class="nav-caret-tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
+      <div class="nav-dropdown-menu">
+        <a href="/tools/hooks.html">Hook Generator</a>
+        <a href="/tools/character-counter.html">Character Counter</a>
+        <a href="/tools/brand-voice-analyzer.html">Brand Voice Analyzer</a>
+        <a href="/tools/best-time-to-post.html">Best Time to Post</a>
+        <a href="/tools/hashtag-generator.html">Hashtag Generator</a>
+        <a href="/tools/" class="see-all">See all 16 tools &rarr;</a>
+      </div>
+    </div>
+    <div class="nav-dropdown">
+      <a href="/for/" class="nav-dropdown-trigger">Solutions <svg class="nav-caret-tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
+      <div class="nav-dropdown-menu">
+        <a href="/for/agencies.html">For Agencies</a>
+        <a href="/for/coaches.html">For Coaches</a>
+        <a href="/for/consultants.html">For Consultants</a>
+        <a href="/for/ecommerce.html">For Ecommerce</a>
+        <a href="/for/fitness-creators.html">For Fitness Creators</a>
+        <a href="/for/freelancers.html">For Freelancers</a>
+        <a href="/for/real-estate.html">For Real Estate</a>
+        <a href="/for/saas.html">For SaaS</a>
+        <a href="/for/nonprofits.html">For Nonprofits</a>
+        <a href="/for/authors.html">For Authors</a>
+        <a href="/for/" class="see-all">See all solutions &rarr;</a>
+      </div>
+    </div>
+    <div class="nav-dropdown">
+      <a href="/resources/" class="nav-dropdown-trigger">Resources <svg class="nav-caret-tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
+      <div class="nav-dropdown-menu">
+        <a href="/guides/">Guides</a>
+        <a href="/benchmarks/">Benchmarks</a>
+        <a href="/blog">Blog</a>
+        <a href="/templates/">Templates</a>
+        <a href="/glossary/">Glossary</a>
+        <a href="/quiz/brand-voice.html">Brand Voice Quiz</a>
+        <a href="/resources/" class="see-all">All resources &rarr;</a>
+      </div>
+    </div>
+    <a href="/pricing">Pricing</a>
+    <a href="https://app.heistbrain.com/#login" class="nav-login">Login</a>
+    <a href="https://app.heistbrain.com/?utm_source=tools&amp;utm_medium=cta&amp;utm_content=rebuild-custom-gpt-nav#signup" class="nav-cta">Start free trial</a>
+  </div><button class="nav-hamburger" id="nav-hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+</header>
+<div id="main-content"></div>
+
+<main>
+<div class="page-hero">
+  <div class="wlm-wrap">
+    <h1>Lost your custom GPT? <span class="highlight">Rebuild</span> its instructions</h1>
+    <p>Paste a few answers it gave you and add what you remember. Get new instructions for a ChatGPT or Claude project. Free, no sign-up.</p>
+  </div>
+</div>
+
+<div class="wlm-wrap">
+  <p class="rg-first"><strong>Look for the originals first.</strong> OpenAI retired custom GPTs for most accounts on December 11, 2026. Your account data export may still hold some of the instructions and files, though <a href="https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq" rel="noopener">OpenAI says recovery isn't guaranteed</a>. Check your own notes and email too. If nothing turns up, rebuild below.</p>
+
+  <form class="wlm-input" id="rg-form" novalidate>
+    <div class="rg-field">
+      <label for="rg-job">What did it do for you?</label>
+      <input type="text" id="rg-job" maxlength="240" autocomplete="off" placeholder="Turned my rough notes into a weekly client newsletter">
+    </div>
+    <div class="rg-field">
+      <label for="rg-audience">Who were its answers for? <span>(optional)</span></label>
+      <input type="text" id="rg-audience" maxlength="160" autocomplete="off" placeholder="Owners of small garden centers">
+    </div>
+    <div class="rg-field">
+      <label for="rg-remembered">Rules you remember giving it <span>(optional)</span></label>
+      <p class="wlm-hint" id="rg-remembered-hint">One per line. Rough wording is fine.</p>
+      <textarea id="rg-remembered" class="rg-short" aria-describedby="rg-remembered-hint" placeholder="Always start with a subject line&#10;Never mention discounts"></textarea>
+    </div>
+    <label for="rg-answers">Good answers from your old chats</label>
+    <p class="wlm-hint" id="rg-answers-hint">Open an old chat with the GPT and copy three to five answers you liked. Put a line of three hyphens (---) between them. Take out names and client details first.</p>
+    <textarea id="rg-answers" aria-describedby="rg-answers-hint rg-count" placeholder="Paste its answers here, not your questions."></textarea>
+    <div class="wlm-meter">
+      <span id="rg-count" role="status"></span>
+      <button type="button" id="rg-sample-btn">Try it with a fictional example</button>
+    </div>
+    <div class="wlm-go">
+      <button type="submit" class="btn-primary">Rebuild my instructions</button>
+      <p class="wlm-private">This page reads your text in your browser. It isn't sent to Heist or to an AI model.</p>
+    </div>
+    <p class="wlm-error" id="rg-error" role="alert" hidden></p>
+  </form>
+
+  <section class="wlm-file" id="rg-file" data-theme="light" aria-labelledby="rg-file-title" hidden>
+    <div class="wlm-tab">New instructions</div>
+    <div class="wlm-sheet">
+      <h2 id="rg-file-title" tabindex="-1">Your rebuilt instructions</h2>
+      <p class="wlm-summary" id="rg-summary"></p>
+      <div class="wlm-cols">
+        <div>
+          <p class="wlm-summary" id="rg-rules-note">These patterns were counted in the answers you pasted. Untick anything that was an accident.</p>
+          <div id="rg-rules"></div>
+        </div>
+        <div class="wlm-out">
+          <div class="wlm-seg" role="group" aria-label="Version">
+            <button type="button" id="rg-v-now" aria-pressed="true">Instructions<br>to paste now</button>
+            <button type="button" id="rg-v-ask" aria-pressed="false">Prompt to<br>fill the gaps</button>
+          </div>
+          <p class="wlm-fits" id="rg-fits" role="status"></p>
+          <pre class="wlm-text" id="rg-text" tabindex="0" aria-label="Your text"></pre>
+          <div class="wlm-actions">
+            <button type="button" class="btn-primary" id="rg-copy">Copy</button>
+            <button type="button" class="wlm-secondary" id="rg-download">Download .md</button>
+          </div>
+          <p class="wlm-status" id="rg-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wlm-paste" aria-labelledby="rg-paste-title">
+    <h2 id="rg-paste-title">Where to put it</h2>
+    <p>A project keeps instructions and files together, so it does much of what a custom GPT did. Start a new chat inside the project each time.</p>
+    <div class="wlm-where rg-two">
+      <section>
+        <h3>ChatGPT project</h3>
+        <ol>
+          <li>On the web, hover over Projects in the sidebar and select the plus icon.</li>
+          <li>Name the project and create it.</li>
+          <li>Open its menu, choose Project settings, and paste the text into Instructions.</li>
+          <li>Add your reference files and your best old answers.</li>
+        </ol>
+      </section>
+      <section>
+        <h3>Claude project</h3>
+        <ol>
+          <li>Create a project and name it after the job.</li>
+          <li>Choose Set project instructions.</li>
+          <li>Paste the text and save the instructions.</li>
+          <li>Add your reference files and your best old answers.</li>
+        </ol>
+      </section>
+    </div>
+    <p class="wlm-checked">Steps checked in the vendors' help pages on January 1, 2027. These apps move things, so a name may differ. Both offer projects on free accounts, with limits on files or projects. Workspace settings can differ.</p>
+  </section>
+
+  <section class="wlm-next" aria-labelledby="rg-next-title">
+    <div class="upsell">
+      <h2 id="rg-next-title">Did your GPT write your articles or posts?</h2>
+      <p>You don't need Heist to use these instructions. If you lost a writing GPT, Heist gives your voice, audience and offer a home outside any one assistant. You can connect Claude or ChatGPT to it, and review each draft in Heist before you choose to publish.</p>
+      <a href="https://app.heistbrain.com/?utm_source=tools&amp;utm_medium=upsell&amp;utm_campaign=gpt_rebuild&amp;utm_content=rebuild-custom-gpt#signup" class="btn-primary">Start free trial</a>
+      <p class="wlm-fine">7-day trial, no card. After the trial, eligible AI-chat connections are included on every plan, from Starter ($19/month) up. AI plan and permissions affect available actions. Copy your rules into Heist yourself.</p>
+    </div>
+    <ul class="wlm-compare" aria-label="A project compared with Heist">
+      <li><span>A project</span><span>Heist</span></li>
+      <li><span>Good for any kind of task</span><span>For articles and social posts</span></li>
+      <li><span>Lives in one assistant</span><span>Connects to Claude and ChatGPT</span></li>
+      <li><span>Copy drafts out by hand</span><span>Ask eligible connected AI to save drafts</span></li>
+    </ul>
+  </section>
+</div>
+
+<section class="explain-section">
+  <h2>What this can and can't rebuild</h2>
+  <p>Saved answers show the format, length and tone your GPT used. The tool counts those patterns and writes each one as an instruction. Your memory supplies the job and the rules.</p>
+  <p>Saved answers can't show everything. A rule such as "never quote a price" may leave no trace in them. That is what the second version is for: it asks ChatGPT or Claude to study the answers, mark what is a guess, and ask you up to five questions before it writes anything.</p>
+  <p>Test the new project with a request you gave the old GPT. Compare the two answers, then change one rule at a time. Results will differ, because the model behind the answers may have changed too.</p>
+  <h2>If it was your own voice you taught it</h2>
+  <p>Use your own writing instead of its answers. <a href="/tools/write-like-me.html">Write Like Me</a> does the same kind of count on pieces you wrote yourself.</p>
+</section>
+
+<div class="faq-section container">
+  <h2>Questions</h2>
+  <details class="faq-item">
+    <summary>Can this get my original instructions back?</summary>
+    <p>No. It writes new instructions from what you remember and from answers you saved. OpenAI says an account data export may contain some instructions, settings and files for a custom GPT, but recovery isn't guaranteed. Check your export first.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Does what I paste leave my browser?</summary>
+    <p>Not through this page. The text you type or paste is read in your browser and isn't sent to Heist or to an AI model. Site analytics record that the tool was used, the word count, whether you used the example, and copy or download actions. If you paste the result into ChatGPT or Claude, that company's terms apply.</p>
+  </details>
+  <details class="faq-item">
+    <summary>How many saved answers do I need?</summary>
+    <p>At least 120 words and six sentences. Three to five good answers work better than one. If you have none, fill in the job and the rules you remember, and the tool will use those.</p>
+  </details>
+  <details class="faq-item">
+    <summary>What about custom actions and knowledge files?</summary>
+    <p>This page can't rebuild them. Add your reference files to the new project yourself. OpenAI says custom actions don't carry over and need a supported app or integration.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Does this use AI?</summary>
+    <p>No. Fixed rules count patterns in your text. The second version is a prompt you can give to your own assistant, which will use AI.</p>
+  </details>
+</div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand"><a href="/" class="nav-logo"><img class="nav-logo__mark" src="/img/heist-mark.webp" alt="" />Heist<span>.</span></a><div class="footer-tagline">The brains behind the operation.</div></div>
+    <div class="footer-col"><h4>Product</h4><a href="/how-it-works#features">Features</a><a href="/pricing">Pricing</a><a href="/changelog">Changelog</a></div>
+    <div class="footer-col"><h4>Free Tools</h4><a href="/tools/hooks.html">Hook Generator</a><a href="/tools/character-counter.html">Character Counter</a><a href="/tools/brand-voice-analyzer.html">Brand Voice</a><a href="/tools/best-time-to-post.html">Best Time to Post</a><a href="/tools/" class="see-all-link">See all 16 &rarr;</a></div>
+    <div class="footer-col"><h4>Compare</h4><a href="/vs/jasper.html">vs Jasper</a><a href="/vs/buffer.html">vs Buffer</a><a href="/vs/hootsuite.html">vs Hootsuite</a></div>
+    <div class="footer-col"><h4>For</h4><a href="/for/freelancers.html">Freelancers</a><a href="/for/agencies.html">Agencies</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="/about">About</a><a href="/blog">Blog</a><a href="mailto:support@heistbrain.com">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+  <div class="footer-bottom"><span>&copy; 2026 Heist. All rights reserved.</span><span>Steal your time back.</span></div>
+</footer>
+
+<script src="/js/write-like-me.js"></script>
+<script src="/js/rebuild-custom-gpt.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var SAMPLE = {
+    job: 'Turn my rough notes into a weekly newsletter',
+    audience: 'Owners of small garden centers',
+    remembered: 'Always start with a subject line\nEnd with one thing to do this week\nNever mention discounts',
+    answers: [
+      'Subject: The order nobody owns',
+      '',
+      'Most late orders have nothing to do with the supplier. They are late because nobody in the shop owned the next step. Two people thought the other one had called.',
+      '',
+      'Write every open order on one sheet today. Put a name beside each line. Call the oldest one first, because that customer has waited the longest.',
+      '',
+      'This week: pick one person to own the sheet, and check it with them on Friday.',
+      '',
+      '---',
+      '',
+      'Subject: Tell your regulars first',
+      '',
+      'Spring bedding plants arrive soon. Your regular customers should hear that from you before they see it on a sign. They already trust you, so the note can be short.',
+      '',
+      'Say what is coming, when it lands and how to reserve a tray. Leave out the long introduction. People read these at the kitchen table with a cup of tea, and they want the date.',
+      '',
+      'This week: send that note to your twenty best customers.'
+    ].join('\n')
+  };
+  var FIELDS = ['rg-job', 'rg-audience', 'rg-remembered', 'rg-answers'];
+  var state = { m: null, rules: [], version: 'now', sample: false, built: false };
+  var countWords = function (t) { return (t.match(/[A-Za-z0-9]+(?:['\u2019][A-Za-z]+)*/g) || []).length; };
+
+  function updateCount() {
+    var n = countWords($('rg-answers').value);
+    var msg = n.toLocaleString('en-US') + (n === 1 ? ' word. ' : ' words. ');
+    if (n === 0) msg += '120 or more lets it count patterns.';
+    else if (n < 120) msg += 'Add ' + (120 - n) + ' more to count patterns.';
+    else msg += n < 300 ? 'Enough to run. 300 or more gives a steadier read.' : 'Plenty to read.';
+    $('rg-count').textContent = msg;
+  }
+  function showError(text, field) {
+    $('rg-error').textContent = text;
+    $('rg-error').hidden = !text;
+    if (field) $(field).focus();
+  }
+  function details() {
+    return { job: $('rg-job').value, audience: $('rg-audience').value, remembered: $('rg-remembered').value, answers: $('rg-answers').value, sample: state.sample };
+  }
+  function current() { return state.version === 'now' ? RGPT.instructions(state.rules, details()) : RGPT.prompt(state.rules, details()); }
+
+  function render() {
+    var text = current();
+    $('rg-text').textContent = text;
+    $('rg-fits').textContent = state.version === 'now'
+      ? text.length.toLocaleString('en-US') + ' characters. Paste into a project\'s instructions.'
+      : 'Paste into a normal chat in ChatGPT or Claude. It includes the answers you pasted above.';
+    $('rg-v-now').setAttribute('aria-pressed', String(state.version === 'now'));
+    $('rg-v-ask').setAttribute('aria-pressed', String(state.version === 'ask'));
+    $('rg-status').textContent = '';
+  }
+
+  function renderRules() {
+    var host = $('rg-rules');
+    host.textContent = '';
+    var groups = [];
+    state.rules.forEach(function (r) { if (groups.indexOf(r.group) === -1) groups.push(r.group); });
+    groups.forEach(function (g) {
+      var h = document.createElement('h3'); h.textContent = g; host.appendChild(h);
+      var ul = document.createElement('ul'); ul.className = 'wlm-rules';
+      state.rules.filter(function (r) { return r.group === g; }).forEach(function (r) {
+        var li = document.createElement('li'), label = document.createElement('label'), box = document.createElement('input');
+        box.type = 'checkbox'; box.checked = r.on;
+        box.addEventListener('change', function () { r.on = box.checked; render(); });
+        var wrap = document.createElement('span'), rule = document.createElement('span'), ev = document.createElement('span');
+        rule.className = 'wlm-rule'; rule.textContent = r.rule;
+        ev.className = 'wlm-evidence'; ev.textContent = r.evidence;
+        wrap.appendChild(rule); wrap.appendChild(ev); label.appendChild(box); label.appendChild(wrap); li.appendChild(label); ul.appendChild(li);
+      });
+      host.appendChild(ul);
+    });
+  }
+
+  function build(e) {
+    if (e) e.preventDefault();
+    var d = details();
+    var hasAnswers = d.answers.trim().length > 0;
+    if (!d.job.trim()) return showError('Say what the GPT did for you. One line is enough.', 'rg-job');
+    if (!hasAnswers && !d.remembered.trim()) return showError('Paste some of its old answers, or write down the rules you remember.', 'rg-answers');
+    var m = hasAnswers ? WLM.analyze(d.answers) : null;
+    if (m && !m.ok) {
+      return showError(m.reason === 'language' ? 'This tool counts patterns in English only. Clear the answers to use the rules you remember.'
+        : 'Paste at least 120 words and six sentences of answers, or clear the box to use only the rules you remember.', 'rg-answers');
+    }
+    showError('');
+    state.m = m; state.rules = m ? RGPT.rules(m) : []; state.version = 'now'; state.built = true;
+    $('rg-summary').textContent = m ? 'Built from ' + m.words.toLocaleString('en-US') + ' words in ' + m.samples + (m.samples === 1 ? ' answer' : ' answers') + (state.sample ? '. This is a fictional example.' : ', plus what you remembered.') : 'Built only from what you remembered.';
+    $('rg-rules-note').textContent = m ? 'These patterns were counted in the answers you pasted. Untick anything that was an accident.' : 'Add old answers above to count their format, length and tone as well.';
+    $('rg-v-ask').disabled = !m;
+    renderRules(); render();
+    document.documentElement.classList.add('js-settle');
+    $('rg-file').hidden = false;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $('rg-file').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    $('rg-file-title').focus({ preventScroll: true });
+    if (window.gtag) gtag('event', 'tool_used', { tool: 'rebuild-custom-gpt', word_count: m ? m.words : 0, sample_text: state.sample });
+  }
+
+  function copy() {
+    var text = $('rg-text').textContent, status = $('rg-status');
+    var done = function () {
+      status.textContent = state.version === 'now' ? 'Copied. Paste it using the steps below.' : 'Copied. Paste it into a new chat.';
+      if (window.gtag) gtag('event', 'instructions_copied', { tool: 'rebuild-custom-gpt', version: state.version, sample_text: state.sample });
+    };
+    var fallback = function () {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      ta.remove();
+      if (ok) done(); else status.textContent = 'Couldn\'t copy. Select the text above and copy it yourself.';
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  }
+  function download() {
+    var name = state.version === 'now' ? 'project-instructions.md' : 'rebuild-prompt.md';
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([current() + '\n'], { type: 'text/markdown' }));
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    $('rg-status').textContent = 'Downloaded as ' + name + '.';
+    if (window.gtag) gtag('event', 'instructions_downloaded', { tool: 'rebuild-custom-gpt', version: state.version, sample_text: state.sample });
+  }
+
+  FIELDS.forEach(function (id) {
+    $(id).addEventListener('input', function () {
+      state.sample = false;
+      if (id === 'rg-answers') updateCount();
+      else if (state.built) render();
+    });
+  });
+  $('rg-sample-btn').addEventListener('click', function () {
+    FIELDS.forEach(function (id) { $(id).value = SAMPLE[id.slice(3)]; });
+    state.sample = true; updateCount(); build();
+  });
+  $('rg-form').addEventListener('submit', build);
+  $('rg-v-now').addEventListener('click', function () { state.version = 'now'; render(); });
+  $('rg-v-ask').addEventListener('click', function () { state.version = 'ask'; render(); });
+  $('rg-copy').addEventListener('click', copy);
+  $('rg-download').addEventListener('click', download);
+  updateCount();
+})();
+
+document.getElementById('nav-hamburger')?.addEventListener('click', () => document.getElementById('nav-links')?.classList.toggle('open'));
+document.querySelectorAll('#nav-links a').forEach(a => {
+  if (!a.classList.contains('nav-dropdown-trigger')) {
+    a.addEventListener('click', () => document.getElementById('nav-links')?.classList.remove('open'));
+  }
+});
+
+// Mobile dropdown toggle
+document.querySelectorAll('.nav-dropdown-trigger').forEach(trigger => {
+  trigger.addEventListener('click', e => {
+    if (window.innerWidth <= 768) {
+      e.preventDefault();
+      const dd = trigger.parentElement;
+      dd.classList.toggle('open');
+    }
+  });
+});
+</script>
+<script>
+// Heist conversion tracking — app CTA clicks
+(function(){
+  if (!window.gtag) return;
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a');
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    if (href.indexOf('app.heistbrain.com') === -1) return;
+    var ctaText = (link.textContent || '').trim().slice(0, 60);
+    var ctaLocation = 'other';
+    if (link.closest('.nav-cta, nav')) ctaLocation = 'nav';
+    else if (link.closest('.blog-post-cta')) ctaLocation = 'blog-post-end';
+    else if (link.closest('.blog-post-cta-mid')) ctaLocation = 'blog-post-mid';
+    else if (link.closest('.upsell')) ctaLocation = 'tool-upsell';
+    else if (link.closest('footer')) ctaLocation = 'footer';
+    else if (link.closest('.page-hero, .hero')) ctaLocation = 'hero';
+    gtag('event', 'sign_up_started', {
+      cta_text: ctaText,
+      cta_location: ctaLocation,
+      page_path: window.location.pathname,
+      destination: href.indexOf('#signup') !== -1 ? 'signup' : (href.indexOf('#login') !== -1 ? 'login' : 'app_root')
+    });
+  }, true);
+})();
+</script>
+<script src="/js/first-touch.js" defer></script>
+</body>
+</html>
